@@ -1,12 +1,9 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>DropInSlovenia – Projektna dokumentacija</h1>
-<blockquote>
-<p>Dobrodošli na Wiki strani projekta DropInSlovenia.<br>
-Tukaj se nahaja vsa projektna dokumentacija: specifikacije, navodila za namestitev, primeri uporabe in dokumentacija implementiranih lastnosti.</p>
-</blockquote>
-<hr>
-<h2>Navigacija</h2>
+# DropInSlovenia – Projektna dokumentacija
+ 
+> Dobrodošli na Wiki strani projekta DropInSlovenia.  
+> Tukaj se nahaja vsa projektna dokumentacija: specifikacije, navodila za namestitev, primeri uporabe in dokumentacija implementiranih lastnosti.
+ 
+---
 
 SEM BO SLA NAVIGACIJA KI BO VODILA DO OSTALIH PAGEOV, RECIMO DO TEGA KAR JE V NAVODILIH:
  NAVODILA ZA NAMESTITEV IN PRIJAVO V SISTEM (5 TOČK) 
