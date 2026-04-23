@@ -4,7 +4,7 @@
 > Tukaj se nahaja vsa projektna dokumentacija: specifikacije, navodila za namestitev, primeri uporabe in dokumentacija implementiranih lastnosti.
  
 ---
-
+## Navigacija
 SEM BO SLA NAVIGACIJA KI BO VODILA DO OSTALIH PAGEOV, RECIMO DO TEGA KAR JE V NAVODILIH:
  NAVODILA ZA NAMESTITEV IN PRIJAVO V SISTEM (5 TOČK) 
 KLJUČNI PRIMERI UPORABE (10 TOČK) 
