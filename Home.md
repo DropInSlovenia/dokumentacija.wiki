@@ -8,6 +8,10 @@ Tukaj se nahaja vsa projektna dokumentacija: specifikacije, navodila za namestit
 <hr>
 <h2>Navigacija</h2>
 
+SEM BO SLA NAVIGACIJA KI BO VODILA DO OSTALIH PAGEOV, RECIMO DO TEGA KAR JE V NAVODILIH:
+ NAVODILA ZA NAMESTITEV IN PRIJAVO V SISTEM (5 TOČK) 
+KLJUČNI PRIMERI UPORABE (10 TOČK) 
+DOKUMENTACIJA IZVEDENIH LASTNOST  (ANG. FEATURE) (10 TOČK) 
 
 ## 1. Projektne specifikacije
 
