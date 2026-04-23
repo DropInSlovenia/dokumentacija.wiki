@@ -1,5 +1,5 @@
 # DropInSlovenia – Projektna dokumentacija
- 
+
 > Dobrodošli na Wiki strani projekta DropInSlovenia.  
 > Tukaj se nahaja vsa projektna dokumentacija: specifikacije, navodila za namestitev, primeri uporabe in dokumentacija implementiranih lastnosti.
  
