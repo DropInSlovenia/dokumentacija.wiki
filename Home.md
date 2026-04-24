@@ -7,7 +7,7 @@
 ## Navigacija
 
 - [Domov](Home)
-- [Kljucni primrei uporabe](Ključni-primrei-uporabe)
+- [Kljucni primrei uporabe](Ključni-Primrei-Uporabe)
 - [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
 - [Dokumentacija lastnosti](Dokumentacija-lastnosti)
 
