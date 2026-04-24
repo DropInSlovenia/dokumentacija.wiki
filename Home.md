@@ -6,10 +6,11 @@
 ---
 ## Navigacija
 
-[Domov](Home)
-[Navodila](Dokumentacija-lastnosti)
-[Navodila](Navodila)
-[Navodila](Navodila)
+> [Domov](Home)
+> [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
+> [Kljucni primrei uporabe](Kljucni-primrei-uporabe)
+> [Dokumentacija lastnosti](Dokumentacija-lastnosti)
+
 
 ## 1. Projektne specifikacije
 
