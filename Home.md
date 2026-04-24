@@ -5,10 +5,11 @@
  
 ---
 ## Navigacija
-SEM BO SLA NAVIGACIJA KI BO VODILA DO OSTALIH PAGEOV, RECIMO DO TEGA KAR JE V NAVODILIH:
- NAVODILA ZA NAMESTITEV IN PRIJAVO V SISTEM (5 TOČK) 
-KLJUČNI PRIMERI UPORABE (10 TOČK) 
-DOKUMENTACIJA IZVEDENIH LASTNOST  (ANG. FEATURE) (10 TOČK) 
+
+[Domov](Home)
+[Navodila](Navodila)
+[Navodila](Navodila)
+[Navodila](Navodila)
 
 ## 1. Projektne specifikacije
 
