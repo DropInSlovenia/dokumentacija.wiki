@@ -1,15 +1,15 @@
 # DropInSlovenia – Projektna dokumentacija
-
+---
 > Dobrodošli na Wiki strani projekta DropInSlovenia.  
 > Tukaj se nahaja vsa projektna dokumentacija: specifikacije, navodila za namestitev, primeri uporabe in dokumentacija implementiranih lastnosti.
  
 ---
 ## Navigacija
 
-> [Domov](Home)
-> [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
-> [Kljucni primrei uporabe](Kljucni-primrei-uporabe)
-> [Dokumentacija lastnosti](Dokumentacija-lastnosti)
+- [Domov](Home)
+- [Kljucni primrei uporabe](Kljucni-primrei-uporabe)
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
+- [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
 
 
 ## 1. Projektne specifikacije
