@@ -7,10 +7,9 @@
 ## Navigacija
 
 - [Domov](Home)
-- [Kljucni primrei uporabe](Kljucni-primrei-uporabe)
-- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
+- [Kljucni primrei uporabe](Ključni-primrei-uporabe)
 - [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
-
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
 
 ## 1. Projektne specifikacije
 
