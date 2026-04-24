@@ -6,4 +6,4 @@
 
 ## Kazalo
 
-SEM BO SLA NAVIGACIJA KI BO VODILA DO OSTALIH PAGEOV, VSAK FEATURE BO IMEL SVOJ PAGE
+- [Feature scraper](Feature-scraper)
