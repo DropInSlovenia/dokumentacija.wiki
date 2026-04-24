@@ -7,7 +7,7 @@
 ## Navigacija
 
 [Domov](Home)
-[Navodila](Navodila)
+[Navodila](Dokumentacija-lastnosti)
 [Navodila](Navodila)
 [Navodila](Navodila)
 
