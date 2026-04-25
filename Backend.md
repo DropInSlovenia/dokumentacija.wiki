@@ -23,6 +23,6 @@ Potek delovanja:
 * Middleware prebere token iz Authorization headerja v obliki Bearer <token>. Če headerja ni, vrne napako. Sicer token verificira s tokenService in v primeru uspeha doda dekodirane podatke uporabnika na req.user, kar omogoča nadaljnjim handlerom dostop do podatkov prijavljenega uporabnika.
 
 ### Error kode:
-* NO_TOKEN — header manjka ali ni v pravilni obliki → frontend preusmeri na login
-* TOKEN_EXPIRED — token je potekel → frontend pokliče /api/auth/refresh za nov token
-* TOKEN_INVALID — token je ponarejen ali poškodovan → frontend preusmeri na login
+* NO_TOKEN - header manjka ali ni v pravilni obliki -> frontend preusmeri na login
+* TOKEN_EXPIRED - token je potekel -> frontend pokliče /api/auth/refresh za nov token
+* TOKEN_INVALID - token je ponarejen ali poškodovan -> frontend preusmeri na login
