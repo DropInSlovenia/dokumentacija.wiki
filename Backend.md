@@ -10,10 +10,10 @@ Datoteka: services/tokenService.js
 * Vsak token je podpisan s svojim ločenim secretom (ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET), ki sta generirana z crypto.randomBytes(64) in shranjena v .env.
 
 ### Funkcije:
-* generateAccessToken(payload) — ustvari nov access token
-* generateRefreshToken(payload) — ustvari nov refresh token
-* verifyAccessToken(token) — verificira access token, vrže napako če je potekel ali neveljaven
-* verifyRefreshToken(token) — verificira refresh token, vrže napako če je potekel ali neveljaven
+* generateAccessToken(payload) - ustvari nov access token
+* generateRefreshToken(payload) - ustvari nov refresh token
+* verifyAccessToken(token) - verificira access token, vrže napako če je potekel ali neveljaven
+* verifyRefreshToken(token) - verificira refresh token, vrže napako če je potekel ali neveljaven
 
 ## Commit: SCRUM-55 Tokens/JWT middleware(Luka Manfreda)
 
