@@ -17,7 +17,7 @@ Razčlenjeni podatki se shranijo kot objekti tipa Event in serializirajo v JSON 
 ## Uporaba:
 Funkcija se kliče kot del backend opravila za osveževanje podatkov o dogodkih. Izhodni JSON se posreduje naprej v bazo ali neposredno kot API odgovor frontendu.
 
-# SCRUM-43 Skraper Visit Postojna:
+# SCRUM-43 Skraper Visit Postojna(Luka Manfreda):
 Funkcija scrapePostojna() zbira podatke o dogodkih s spletne strani postojnsko.si in jih doda v seznam za prikaz v aplikaciji.
 
 ## 1. Pridobivanje seznama dogodkov
