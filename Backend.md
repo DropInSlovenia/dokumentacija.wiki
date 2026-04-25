@@ -3,7 +3,6 @@
 ## Commit: SCRUM-54 Token service JWT(Luka Manfreda)
 
 Datoteka: services/tokenService.js
-Servis upravlja z generiranjem in verificiranjem JWT tokenov. 
 
 ### Sistem uporablja dva ločena tokena:
 * Access token je kratkoživeč (15 minut) in se uporablja za avtorizacijo vsakega API zahtevka. Pošilja se v Authorization headerju kot Bearer <token>.
