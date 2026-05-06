@@ -7,7 +7,7 @@
 - [SCRUM-38 Pridobivanje opisa mesta Wikipedia API (Matija Dukarić)](#scrum-38-pridobivanje-opisa-mesta-wikipedia-api-matija-dukarić)
 
 ---
-## SCRUM-40 Skraper Visit Maribor(Luka Manfreda):
+## SCRUM-40 Skraper Visit Maribor(Luka Manfreda)
 Funkcija scrapeMaribor() je namenjena avtomatskemu zbiranju podatkov o dogodkih s spletne strani VisitMaribor.si.
 
 ### 1. Pridobivanje strani (Selenium + ChromeDriver)
@@ -26,7 +26,7 @@ Funkcija se kliče kot del backend opravila za osveževanje podatkov o dogodkih.
 
 ---
 
-## SCRUM-43 Skraper Visit Postojna(Luka Manfreda):
+## SCRUM-43 Skraper Visit Postojna(Luka Manfreda)
 Funkcija scrapePostojna() zbira podatke o dogodkih s spletne strani postojnsko.si in jih doda v seznam za prikaz v aplikaciji.
 
 ### 1. Pridobivanje seznama dogodkov
