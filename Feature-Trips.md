@@ -2,7 +2,7 @@
  
 ## Navigacija
 - [Trips model](#commit-scrum-56-trips-model)
-- [Trips controller](#Commit:-SCRUM-57-GET-enpointi-in-CRUD-operacije)
+- [Trips controller](#commit-scrum-57-get-enpointi-in-crud-operacije)
 - [Trips router](#Trips-router)
 ---
  
