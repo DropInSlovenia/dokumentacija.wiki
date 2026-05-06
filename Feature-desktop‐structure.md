@@ -1,5 +1,5 @@
 # Feature: desktop-structure
-## Commit: SCRUM-66 — Navigacija in App.kt (Luka Manfreda)
+## Commit: SCRUM-66 Navigacija in App.kt (Luka Manfreda)
 
 ---
 
