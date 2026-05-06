@@ -1,12 +1,13 @@
 # Kazalo
  
-- [SCRUM-40 Skraper Visit Maribor (Luka Manfreda)](#scrum-40-skraper-visit-maribor-luka-manfreda)
-- [SCRUM-43 Skraper Visit Postojna (Luka Manfreda)](#scrum-43-skraper-visit-postojna-luka-manfreda)
+- [SCRUM-40 Skraper Visit Maribor (Luka Manfreda)](#scrum-40-skraper-visit-mariborluka-manfreda)
+- [SCRUM-43 Skraper Visit Postojna (Luka Manfreda)](#scrum-43-skraper-visit-postojnaluka-manfreda)
 - [SCRUM-39 Skraper Visit Ljubljana (Matija Dukarić)](#scrum-39-skraper-visit-ljubljana-matija-dukarić)
 - [SCRUM-41 Skraper Visit Koper (Matija Dukarić)](#scrum-41-skraper-visit-koper-matija-dukarić)
 - [SCRUM-38 Pridobivanje opisa mesta Wikipedia API (Matija Dukarić)](#scrum-38-pridobivanje-opisa-mesta-wikipedia-api-matija-dukarić)
 
 ---
+
 ## SCRUM-40 Skraper Visit Maribor(Luka Manfreda)
 Funkcija scrapeMaribor() je namenjena avtomatskemu zbiranju podatkov o dogodkih s spletne strani VisitMaribor.si.
 
