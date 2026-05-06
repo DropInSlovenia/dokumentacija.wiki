@@ -29,3 +29,77 @@ Ker spletna stran ne navaja vedno letnice, funkcija kot privzeto vrednost uporab
 ### Uporaba:
 Enako kot scrapeMaribor() — funkcija se kliče kot del backend opravila za periodično osveževanje podatkov.
 
+## SCRUM-39 Skraper Visit Ljubljana (Matija Dukarić)
+ 
+Funkcija `scrapeLjubljana()` je namenjena avtomatskemu zbiranju podatkov o dogodkih s spletne strani visitljubljana.com.
+ 
+### 1. Pridobivanje strani (Selenium + ChromeDriver)
+ 
+Ker stran visitljubljana.com vsebino nalaga dinamično z JavaScriptom, navaden HTTP klic ni zadosten. Funkcija zato zažene brezglavni (headless) Chrome brskalnik prek Selenium knjižnice, ki počaka, da se elementi `ul.general-list li` naložijo na strani, preden prebere HTML.
+ 
+### 2. Razčlenjevanje vsebine (Ksoup)
+ 
+Pridobljeni HTML se razčleni s knjižnico Ksoup. Za vsak element `ul.general-list li` se izluščijo:
+ 
+* naslov dogodka iz `h3 a`,
+* povezava do podrobnosti dogodka — relativni `/`-poti se samodejno doda osnova `https://www.visitljubljana.com`,
+* datum in časa začetka ter konca iz elementa `.event-date-location strong` z regularnimi izrazi za obliko `d. M. yyyy` in `H:mm`.
+Razčlenjeni podatki se shranijo kot objekti tipa `Event` in serializirajo v JSON format z knjižnico `kotlinx.serialization`.
+ 
+### Uporaba
+ 
+Funkcija se kliče kot del backend opravila za osveževanje podatkov o dogodkih. Izhodni JSON se posreduje naprej v bazo ali neposredno kot API odgovor frontendu.
+ 
+---
+ 
+## SCRUM-41 Skraper Visit Koper (Matija Dukarić)
+ 
+Funkcija `scrapeKoper()` zbira podatke o dogodkih s spletne strani visitkoper.si in jih doda v seznam za prikaz v aplikaciji.
+ 
+### 1. Pridobivanje strani (Selenium + ChromeDriver)
+ 
+Selenium zažene brezglavni Chrome in naloži stran z dogodki na `https://visitkoper.si/dogodki/`. Ko se naložijo elementi `.events-result-card`, Ksoup razčleni HTML in nadaljuje z izluščevanjem podatkov.
+ 
+### 2. Razčlenjevanje vsebine (Ksoup)
+ 
+Za vsak element `.events-result-card` se izluščijo:
+ 
+* naslov in povezava do dogodka iz `a.events-result-card__title`,
+* datum začetka in konca iz atributov `datetime` znotraj elementov `time` v `.events-result-card__date` — format `dd. MM. yyyy`,
+* časa začetka in konca z regularnim izrazom za obliko `H:mm` iz elementa `.events-result-card__time`.
+Za razliko od `scrapeLjubljana()`, kjer je datum enovit, ta funkcija obravnava tudi **večdnevne dogodke** — datum konca se prebere iz drugega `time` elementa in se v primeru odsotnosti nadomesti z datumom začetka.
+ 
+Razčlenjeni podatki se shranijo kot objekti tipa `Event` in serializirajo v JSON format z knjižnico `kotlinx.serialization`.
+ 
+### Uporaba
+ 
+Enako kot `scrapeLjubljana()` — funkcija se kliče kot del backend opravila za periodično osveževanje podatkov. Izhodni JSON se posreduje naprej v bazo ali neposredno kot API odgovor frontendu.
+ 
+---
+ 
+## SCRUM-38 Pridobivanje opisa mesta (Wikipedia API) (Matija Dukarić)
+ 
+Funkcija `scrapeCityDescription(citySlug: String)` pridobi kratek opis poljubnega mesta s Slovenskega Wikipedie in ga shrani kot strukturiran objekt.
+ 
+### 1. Pridobivanje opisa (Ktor HTTP Client + Wikipedia REST API)
+ 
+Za razliko od ostalih scraper funkcij, ki za dinamično vsebino potrebujejo Selenium, ta funkcija opravi navaden HTTP GET klic na Wikipedia REST API:
+ 
+```
+https://sl.wikipedia.org/api/rest_v1/page/summary/{citySlug}
+```
+ 
+Klic se izvede sinhrono z `kotlinx.coroutines.runBlocking` prek knjižnice `Ktor`.
+ 
+### 2. Razčlenjevanje odgovora
+ 
+Iz JSON odgovora se izlušči polje `extract`, ki vsebuje kratek besedilni povzetek članka. Rezultat se shrani kot objekt tipa `CityDescription` s polji:
+ 
+* `city` — vhodni `citySlug` parameter,
+* `description` — izluščeni povzetek iz Wikipedie,
+* `url` — neposredna povezava do Wikipedia članka (`https://sl.wikipedia.org/wiki/{citySlug}`).
+Objekt se serializira v JSON format z knjižnico `kotlinx.serialization`.
+ 
+### Uporaba
+ 
+Funkcija sprejme `citySlug` kot parameter (npr. `"Ljubljana"`, `"Koper"`, `"Oplotnica"`) in se kliče za pridobitev opisov mest, ki se prikažejo v aplikaciji ob podrobnostih destinacije. Ker gre za statičen REST API klic brez JavaScripta, ne potrebuje Seleniuma.
