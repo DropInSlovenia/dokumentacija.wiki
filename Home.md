@@ -22,6 +22,7 @@ Potrebe ciljnih skupin vključujejo:
 - vpogled v aktualne dogodke na izbranih lokacijah,
 - možnost shranjevanja in kasnejšega ogleda izbranih lokacij in dogodkov,
 - pametna priporočila za uporabnike, ki nimajo vnaprej določene destinacije.
+- vodenje v živo med aktivnim izletom glede na GPS lokacijo uporabnika.
 
 ---
 
@@ -37,7 +38,34 @@ DropInSlovenia je spletna aplikacija z interaktivnim zemljevidom Slovenije, ki z
 
 **Osebni profil:** Vsak uporabnik si lahko v svojem profilu shrani priljubljene lokacije, hotele in dogodke ter jih kadarkoli ponovno ogleda, kar poenostavi načrtovanje bodočih izletov.
 
+**Načrtovanje potovanj:** Prijavljeni uporabnik si sestavi lastno potovanje – določi mesta, postaje, hotele in restavracije po dnevih. Potovanje si shrani in ga kadarkoli uredi ali deli z drugimi.
+
+**Vodenje v živo:** Ko pride dan izleta, aplikacija uporabnika vodi po načrtovani poti v realnem času. Glede na GPS lokacijo sproti izračunava razdaljo do naslednje postaje, ocenjeni čas prihoda in navodila za pot. Ko scraper zazna nove dogodke v bližini, uporabnik prejme obvestilo med samim izletom.
+
 ---
 
 ### 1.3 Funkcionalne zahteve
+
+| ID | Funkcionalnost | Opis |
+|----|---------------|------|
+| F01 | Interaktivni zemljevid | Aplikacija prikazuje interaktivni zemljevid Slovenije, po katerem se uporabnik lahko pomika in izbira lokacije. |
+| F02 | Iskanje destinacij | Uporabnik z iskalnikom poišče mesta, regije ali točke interesa po imenu. |
+| F03 | Prikaz hotelov | Sistem prikaže nastanitve na izbrani lokaciji z osnovnimi informacijami (cena, ocene, kontakt). Podatki se pridobivajo iz Google Places API v realnem času. |
+| F04 | Prikaz restavracij | Sistem prikaže restavracije in gostinske lokale v bližini izbrane destinacije. Podatki se pridobivajo iz Google Places API v realnem času. |
+| F05 | Prikaz dogodkov | Sistem prikaže aktualne in prihajajoče dogodke v izbranem mestu v realnem času. Dogodki se pridobivajo s scraping-om turističnih platform. |
+| F06 | Pametna priporočila | Za uporabnike brez določene destinacije sistem predlaga priljubljene kraje in znamenitosti v Sloveniji. |
+| F07 | Shranjevanje v profil | Prijavljeni uporabnik si lahko shrani izbrane lokacije, hotele in dogodke v svoj osebni profil. |
+| F08 | Pregled shranjenih vsebin | Uporabnik si kadarkoli ogleda seznam shranjenih lokacij in dogodkov v svojem profilu. |
+| F09 | Integracija zunanjih virov | Sistem podatke pridobiva iz Google Places API in uradnih turističnih platform (npr. VisitMaribor.si). |
+| F10 | Avtentikacija uporabnikov | Sistem omogoča registracijo in prijavo uporabnikov za dostop do osebnega profila. Sistem uporablja JWT access in refresh tokene. |
+| F11 | Načrtovanje potovanj | Prijavljeni uporabnik ustvari lastno potovanje z več postajami, razporejenimi po dnevih in vrstnem redu. Potovanje je lahko javno ali zasebno. |
+| F12 | Iskanje potovanj po bližini | Sistem omogoča iskanje javnih potovanj ki imajo postajo v bližini uporabnikove GPS lokacije. |
+| F13 | Vodenje med izletom | Med aktivnim izletom aplikacija v živo izračunava razdaljo in navodila do naslednje postaje glede na trenutno GPS lokacijo uporabnika. |
+| F14 | Obvestila o dogodkih v živo | Med aktivnim izletom uporabnik v realnem času prejme obvestilo ko sistem zazna nove dogodke v mestu kjer se nahaja. |
+| F15 | Opis mesta | Sistem prikaže kratek opis izbranega mesta pridobljen iz Wikipedije. |
+
+
+---
+
+
 
