@@ -5,5 +5,11 @@
 
 ## Kazalo
 
+Backend:
+- [Feature Trips](Feature-trips)
+- [Feature avtentifikacija‐avtorizacija](Feature-avtentifikacija‐avtorizacija)
+- [Feature ktor‐server](Feature-ktor‐server)
+
+DesktopApp:
 - [Feature scraper](Feature-scraper)
-- [Backend](Backend)
+- [Feature server](Feature-server)
