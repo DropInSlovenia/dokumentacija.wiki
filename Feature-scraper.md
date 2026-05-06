@@ -1,5 +1,3 @@
-# feature scraper
-
 ## SCRUM-40 Skraper Visit Maribor(Luka Manfreda):
 Funkcija scrapeMaribor() je namenjena avtomatskemu zbiranju podatkov o dogodkih s spletne strani VisitMaribor.si.
 
