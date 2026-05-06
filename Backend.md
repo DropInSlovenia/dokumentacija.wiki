@@ -1,5 +1,5 @@
 # Kazalo
-- [Domov](Home)
+- [Domov](Feature Trips)
 
 ## Commit: SCRUM-54 Token service JWT(Luka Manfreda)
 
