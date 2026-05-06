@@ -30,8 +30,8 @@ OkHttp client s timeoutи:
 ```kotlin
 val client: OkHttpClient = OkHttpClient.Builder()
     .connectTimeout(10, TimeUnit.SECONDS)
-    .readTimeout(30,    TimeUnit.SECONDS)
-    .writeTimeout(15,   TimeUnit.SECONDS)
+    .readTimeout(30, TimeUnit.SECONDS)
+    .writeTimeout(15, TimeUnit.SECONDS)
     .build()
 ```
 
@@ -65,9 +65,3 @@ suspend fun deleteNoBody(endpoint: String): Result<Unit>
 ```
 
 ---
-
-### Ključne odločitve
-- Vse metode so `suspend` in tečejo na `Dispatchers.IO`
-- Vsaka metoda vrne `Result<T>` — napake se ne throwajo, ampak se wrapajo
-- `inline` + `reified` omogočata generično JSON deserializacijo brez reflection
-- `deleteNoBody` je ločena metoda za endpointe ki vrnejo HTTP 204 (no content)
