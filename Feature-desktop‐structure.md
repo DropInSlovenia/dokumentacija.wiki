@@ -39,9 +39,9 @@ Dvodelna struktura: levi sidebar + desni content panel.
 
 ```kotlin
 when (currentScreen) {
-    Screen.Users     -> UsersScreen()
-    Screen.Trips     -> TripsScreen()
-    Screen.Scraped   -> ScraperScreen()
+    Screen.Users -> UsersScreen()
+    Screen.Trips -> TripsScreen()
+    Screen.Scraped -> ScraperScreen()
     Screen.Generator -> GeneratorScreen()
 }
 ```
