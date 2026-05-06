@@ -1,9 +1,9 @@
 # Trips – Dokumentacija implementacije
  
 ## Navigacija
-- [Trips model](#commit-scrum-xx-trips-model)
-- [Trips controller](#commit-scrum-xx-trips-controller)
-- [Trips router](#commit-scrum-xx-trips-router)
+- [Trips model](#commit-scrum-56-trips-model)
+- [Trips controller](#commit-scrum-57-trips-controller)
+- [Trips router](#Trips-router)
 ---
  
 ## Commit: SCRUM-56 Trips model
