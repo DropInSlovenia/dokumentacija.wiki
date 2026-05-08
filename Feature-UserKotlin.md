@@ -49,3 +49,65 @@ User(
     isActive = true
 )
 ```
+
+## Commit: SCRUM-70 Users – UserRepository(Luka Manfreda)
+
+### repository/UserRepository.kt
+- Namen: Centraliziran dostop do users API endpointov iz Kotlin aplikacije.
+- Način: Repository uporablja ApiService za HTTP klice in vrača Result<T> za konsistentno obravnavo uspeha in napak.
+
+### UserResponse
+- Namen: Mapiranje backend response strukture { data: [...] }.
+- Način: Uporablja se kot wrapper za deserializacijo seznama uporabnikov.
+
+Primer:
+```
+@Serializable
+private data class UsersResponse(val data: List<User>)
+```
+Backend response:
+```
+{
+  "data": [
+    {
+      "_id": "123",
+      "displayName": "Ana",
+      "email": "ana@test.com"
+    }
+  ]
+}
+```
+
+getAll()
+- Namen: Pridobitev vseh uporabnikov.
+- Način: GET request na api/users, rezultat se mapira iz UsersResponse v List<User>.
+```
+suspend fun getAll(): Result<List<User>> =
+    ApiService.get<UsersResponse>("api/users")
+        .map { it.data }
+```
+
+create(user: User)
+- Namen: Ustvarjanje novega uporabnika.
+- Način: POST request na api/users z User objektom v body-ju.
+
+```
+suspend fun create(user: User): Result<User> =
+    ApiService.post("api/users", user)
+```
+
+update(id: String, user: User)
+- Namen: Posodobitev obstoječega uporabnika.
+- Način: PUT request na api/users/{id} z novimi podatki.
+```
+suspend fun update(id: String, user: User): Result<User> =
+    ApiService.put("api/users/$id", user)
+```
+
+delete(id: String)
+- Namen: Brisanje uporabnika.
+- Način: DELETE request na api/users/{id}.
+```
+suspend fun delete(id: String): Result<Unit> =
+    ApiService.deleteNoBody("api/users/$id")
+```
