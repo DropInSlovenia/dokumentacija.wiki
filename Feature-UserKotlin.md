@@ -193,7 +193,7 @@ Delete flow
 - Namen: Brisanje uporabnika z potrditvenim dialogom.
 - Način: ConfirmDeleteDialog + API call.
 
-```
+```kotlin
 ConfirmDeleteDialog(
     itemName = user.name,
     onDismiss = { deleteTarget = null },
