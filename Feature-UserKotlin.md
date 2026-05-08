@@ -111,3 +111,105 @@ delete(id: String)
 suspend fun delete(id: String): Result<Unit> =
     ApiService.deleteNoBody("api/users/$id")
 ```
+
+## Commit: SCRUM-71 Users – lista in kartice(Luka Manfreda)
+
+# ui/UsersScreen.kt
+- Namen: Prikaz vseh uporabnikov v UI kot seznam kartic z možnostjo iskanja, brisanja in (pripravljeno za) urejanje.
+- Način: Zaslon uporablja Jetpack Compose state management + UserRepository za pridobivanje podatkov iz backend API-ja.
+
+# State management
+- Namen: Upravljanje UI stanja (loading, error, search, delete flow).
+- Način: Uporablja remember { mutableStateOf(...) } in LaunchedEffect za inicialni fetch podatkov.
+
+```
+var users by remember { mutableStateOf<List<User>>(emptyList()) }
+var isLoading by remember { mutableStateOf(true) }
+var error by remember { mutableStateOf<String?>(null) }
+var query by remember { mutableStateOf("") }
+var deleteTarget by remember { mutableStateOf<User?>(null) }
+```
+
+Fetch uporabnikov
+- Namen: Naloži seznam uporabnikov ob odprtju zaslona.
+- Način: Kliče UserRepository.getAll() in nastavi UI state.
+
+```
+LaunchedEffect(Unit) {
+    UserRepository.getAll()
+        .onSuccess { users = it }
+        .onFailure { error = it.message }
+    isLoading = false
+}
+```
+
+Table columns (UI prikaz)
+- Namen: Definicija stolpcev za prikaz uporabnikov.
+- Način: Uporablja custom TableColumn komponento.
+
+```
+TableColumn<User>(header = "Name", weight = 2f) {
+    Text(it.name)
+}
+```
+
+Email primer:
+```
+TableColumn<User>(header = "Email", weight = 2f) {
+    Text(it.email)
+}
+```
+
+Actions:
+```
+IconButton(onClick = { /* edit */ }) {
+    Icon(Icons.Default.Edit, contentDescription = "Edit")
+}
+
+IconButton(onClick = { deleteTarget = user }) {
+    Icon(Icons.Default.Delete, contentDescription = "Delete", tint = Error)
+}
+```
+
+UI layout
+- Namen: Prikaz search bar + tabela uporabnikov.
+- Način: Column layout z spacingom.
+
+Loading + tabela
+- Namen: Prikaz loading stanja ali podatkov.
+- Način: when blok.
+
+```
+when {
+    isLoading -> LoadingSpinner()
+    else -> DataTable(
+        items = filtered,
+        columns = columns
+    )
+}
+```
+
+Delete flow
+- Namen: Brisanje uporabnika z potrditvenim dialogom.
+- Način: ConfirmDeleteDialog + API call.
+
+```
+ConfirmDeleteDialog(
+    itemName = user.name,
+    onDismiss = { deleteTarget = null },
+    onConfirm = {
+        deleteTarget = null
+        scope.launch {
+            UserRepository.delete(user.id)
+                .onSuccess {
+                    users = users.filter { u -> u.id != user.id }
+                }
+                .onFailure { error = it.message }
+        }
+    }
+)
+```
+
+Lazy / list rendering (koncept)
+- Namen: Prikaz uporabnikov kot seznam (pripravljeno za kartice/LazyColumn strukturo).
+- Način: UI uporablja filtered seznam kot vir podatkov za tabelo/kartice.
