@@ -1,4 +1,4 @@
-# Trips – Dokumentacija implementacije
+# Trips – Dokumentacija implementacije (Matija Dukarić)
  
 ## Navigacija
 - [Trips model](#commit-scrum-56-trips-model)
