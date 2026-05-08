@@ -5,7 +5,7 @@
 - Namen: Definira podatkovni model uporabnika v Kotlin aplikaciji, ki je usklajen z backend User modelom iz Node.js/MongoDB.
 - Način: Model je implementiran kot Kotlin data class, kar omogoča enostavno ustvarjanje objektov, primerjavo instanc in serializacijo/deserializacijo JSON odgovorov iz backend API-ja.
 
-```
+```kotlin
 @Serializable
 data class User(
     @SerialName("_id")
@@ -40,7 +40,7 @@ Ko backend vrne JSON:
 }
 ```
 se ta samodejno pretvori v Kotlin objekt:
-```
+```kotlin
 User(
     id = "687ab123",
     name = "Janez Novak",
@@ -61,7 +61,7 @@ User(
 - Način: Uporablja se kot wrapper za deserializacijo seznama uporabnikov.
 
 Primer:
-```
+```kotlin
 @Serializable
 private data class UsersResponse(val data: List<User>)
 ```
@@ -81,7 +81,7 @@ Backend response:
 getAll()
 - Namen: Pridobitev vseh uporabnikov.
 - Način: GET request na api/users, rezultat se mapira iz UsersResponse v List<User>.
-```
+```kotlin
 suspend fun getAll(): Result<List<User>> =
     ApiService.get<UsersResponse>("api/users")
         .map { it.data }
@@ -91,7 +91,7 @@ create(user: User)
 - Namen: Ustvarjanje novega uporabnika.
 - Način: POST request na api/users z User objektom v body-ju.
 
-```
+```kotlin
 suspend fun create(user: User): Result<User> =
     ApiService.post("api/users", user)
 ```
@@ -99,7 +99,7 @@ suspend fun create(user: User): Result<User> =
 update(id: String, user: User)
 - Namen: Posodobitev obstoječega uporabnika.
 - Način: PUT request na api/users/{id} z novimi podatki.
-```
+```kotlin
 suspend fun update(id: String, user: User): Result<User> =
     ApiService.put("api/users/$id", user)
 ```
@@ -107,7 +107,7 @@ suspend fun update(id: String, user: User): Result<User> =
 delete(id: String)
 - Namen: Brisanje uporabnika.
 - Način: DELETE request na api/users/{id}.
-```
+```kotlin
 suspend fun delete(id: String): Result<Unit> =
     ApiService.deleteNoBody("api/users/$id")
 ```
@@ -122,7 +122,7 @@ suspend fun delete(id: String): Result<Unit> =
 - Namen: Upravljanje UI stanja (loading, error, search, delete flow).
 - Način: Uporablja remember { mutableStateOf(...) } in LaunchedEffect za inicialni fetch podatkov.
 
-```
+```kotlin
 var users by remember { mutableStateOf<List<User>>(emptyList()) }
 var isLoading by remember { mutableStateOf(true) }
 var error by remember { mutableStateOf<String?>(null) }
@@ -134,7 +134,7 @@ Fetch uporabnikov
 - Namen: Naloži seznam uporabnikov ob odprtju zaslona.
 - Način: Kliče UserRepository.getAll() in nastavi UI state.
 
-```
+```kotlin
 LaunchedEffect(Unit) {
     UserRepository.getAll()
         .onSuccess { users = it }
@@ -147,21 +147,21 @@ Table columns (UI prikaz)
 - Namen: Definicija stolpcev za prikaz uporabnikov.
 - Način: Uporablja custom TableColumn komponento.
 
-```
+```kotlin
 TableColumn<User>(header = "Name", weight = 2f) {
     Text(it.name)
 }
 ```
 
 Email primer:
-```
+```kotlin
 TableColumn<User>(header = "Email", weight = 2f) {
     Text(it.email)
 }
 ```
 
 Actions:
-```
+```kotlin
 IconButton(onClick = { /* edit */ }) {
     Icon(Icons.Default.Edit, contentDescription = "Edit")
 }
@@ -179,7 +179,7 @@ Loading + tabela
 - Namen: Prikaz loading stanja ali podatkov.
 - Način: when blok.
 
-```
+```kotlin
 when {
     isLoading -> LoadingSpinner()
     else -> DataTable(
