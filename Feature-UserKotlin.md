@@ -213,3 +213,76 @@ ConfirmDeleteDialog(
 Lazy / list rendering (koncept)
 - Namen: Prikaz uporabnikov kot seznam (pripravljeno za kartice/LazyColumn strukturo).
 - Način: UI uporablja filtered seznam kot vir podatkov za tabelo/kartice.
+
+## Commit: SCRUM-72 Users – filtriranje in sortiranje(Luka Manfreda)
+
+# ui/UserScreen.kt
+- Namen: Omogoča iskanje po seznamu uporabnikov ter sortiranje po izbranem polju z možnostjo obrata smeri sortiranja.
+- Način: Uporablja SearchBar za lokalno filtriranje in derivedStateOf za optimiziran izračun filtrirane/sortirane liste.
+
+SearchBar (filtriranje)
+- Namen: Filtriranje uporabnikov po imenu ali email naslovu.
+- Način: Vrednost iskalnega polja se shranjuje v query, nato se lista lokalno filtrira brez ponovnega API klica.
+```kotlin
+var query by remember { mutableStateOf("") }
+
+SearchBar(
+    value = query,
+    onValueChange = { query = it },
+    placeholder = "Search users..."
+)
+```
+Filtriranje:
+```kotlin
+val searched = users.filter {
+    it.name.contains(query, ignoreCase = true) ||
+    it.email.contains(query, ignoreCase = true)
+}
+```
+
+To pomeni:
+če uporabnik vpiše "ana" -> prikaže vse userje z imenom/emailom, ki vsebuje "ana"
+iskanje ni občutljivo na velike/male črke (ignoreCase = true)
+
+derivedStateOf
+- Namen: Optimizacija izračuna filtrirane in sortirane liste.
+- Način: Lista se ponovno izračuna samo, ko se spremeni users, query, sortField ali sortAscending.
+
+SortField
+- Namen: Definira po katerem polju se seznam sortira.
+- Način: Enum predstavlja možna polja sortiranja.
+
+```kotlin
+enum class SortField { NAME, EMAIL, ROLE }
+```
+State:
+```kotlin
+var sortField by remember { mutableStateOf(SortField.NAME) }
+var sortAscending by remember { mutableStateOf(true) }
+```
+
+Sortiranje liste
+- Namen: Uredi filtrirano listo glede na izbrano polje.
+- Način: Uporabi sortedBy, nato po potrebi obrne vrstni red.
+```kotlin
+val sorted = when (sortField) {
+    SortField.NAME -> searched.sortedBy { it.name.lowercase() }
+    SortField.EMAIL -> searched.sortedBy { it.email.lowercase() }
+    SortField.ROLE -> searched.sortedBy { it.role.lowercase() }
+}
+```
+
+Sort toolbar
+- Namen: UI gumbi za izbiro polja sortiranja.
+- Način: Klik na aktiven gumb obrne smer sortiranja, klik na drug gumb spremeni polje in resetira smer na naraščajoče.
+```kotlin
+if (sortField == field) sortAscending = !sortAscending
+else {
+    sortField = field
+    sortAscending = true
+}
+```
+Prikaz smeri:
+```kotlin
+val arrow = if (selected) if (sortAscending) " ↑" else " ↓" else ""
+```
