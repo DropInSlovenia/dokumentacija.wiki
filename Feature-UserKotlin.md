@@ -286,3 +286,126 @@ Prikaz smeri:
 ```kotlin
 val arrow = if (selected) if (sortAscending) " ↑" else " ↓" else ""
 ```
+
+## Commit: SCRUM-73 Users – obrazec dodaj in uredi(Luka Manfreda)
+
+### ui/UserFormScreen.kt
+- Namen: Enoten obrazec za dodajanje novega uporabnika in urejanje obstoječega.
+- Način: Komponenta prejme parameter existingUser; če je null oziroma placeholder "NEW", deluje v načinu dodajanja (POST), sicer v načinu urejanja (PUT).
+```kotlin
+fun UserFormScreen(
+    existingUser: User? = null,
+    onSaved: () -> Unit,
+    onBack: () -> Unit
+)
+```
+Nacin obrazca:
+```kotlin
+val isEdit =
+    existingUser != null &&
+    existingUser.id != "NEW" &&
+    existingUser.id.isNotBlank()
+```
+To pomeni:
+- Add User -> nov user -> POST /api/users
+- Edit -> obstoječ user -> PUT /api/users/:id
+
+Inicializacija forme
+- Namen: Pri urejanju predizpolni polja, pri dodajanju so prazna.
+- Način: remember + mutableStateOf.
+```kotlin
+var name by remember { mutableStateOf(existingUser?.name ?: "") }
+var email by remember { mutableStateOf(existingUser?.email ?: "") }
+var password by remember { mutableStateOf("") }
+var role by remember { mutableStateOf(existingUser?.role ?: "user") }
+var isActive by remember { mutableStateOf(existingUser?.isActive ?: true) }
+```
+Validacija
+- Namen: Preveri obvezna polja in veljavnost emaila pred shranjevanjem.
+- Način: Inline validacija z error sporočili pod polji.
+```kotlin
+nameError = if (name.isBlank()) "Name is required" else null
+```
+email:
+```kotlin
+emailError = when {
+    email.isBlank() -> "Email is required"
+    !email.contains("@") -> "Invalid email"
+    else -> null
+}
+```
+geslo:
+```kotlin
+passwordError =
+    if (!isEdit && password.length < 6)
+        "Password must be at least 6 characters"
+    else null
+```
+Posebnost:
+- pri dodajanju je geslo obvezno
+- pri urejanju je lahko prazno (ostane staro)
+
+Inline error sporočila
+- Namen: Uporabniku takoj pokaže napako pri vnosu.
+- Način: isError + supportingText.
+```kotlin
+OutlinedTextField(
+    value = email,
+    onValueChange = { email = it; emailError = null },
+    isError = emailError != null,
+    supportingText = {
+        emailError?.let { Text(it) }
+    }
+)
+```
+
+Save (POST / PUT)
+- Namen: Shrani uporabnika prek API-ja.
+- Način: Glede na isEdit kliče create() ali update().
+Objekt:
+```kotlin
+val user = User(
+    id = existingUser?.id ?: "",
+    name = name,
+    email = email,
+    password = password,
+    role = role,
+    isActive = isActive
+)
+```
+API klic:
+```kotlin
+val result = if (isEdit) {
+    UserRepository.update(existingUser!!.id, user)
+} else {
+    UserRepository.create(user)
+}
+```
+To pomeni:
+- nov user -> POST
+- obstoječ user -> PUT
+
+Navigacija nazaj na listo
+- Namen: Po uspešnem shranjevanju vrne uporabnika na posodobljeno listo.
+- Način: Pokliče callback onSaved().
+```kotlin
+result
+    .onSuccess { onSaved() }
+    .onFailure { error = it.message }
+```
+
+Povezava z UsersScreen
+- Namen: Gumba Add User in Edit odpreta isti obrazec.
+- Način: Callback navigacija.
+Edit:
+```kotlin
+onEditUser = { editUser = it }
+```
+Add:
+```kotlin
+onAddUser = {
+    editUser = User(id = "NEW")
+}
+```
+To pomeni:
+UsersScreen -> UserFormScreen -> POST/PUT -> onSaved -> nazaj na UsersScreen
