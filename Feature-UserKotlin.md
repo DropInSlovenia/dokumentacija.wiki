@@ -114,11 +114,11 @@ suspend fun delete(id: String): Result<Unit> =
 
 ## Commit: SCRUM-71 Users – lista in kartice(Luka Manfreda)
 
-# ui/UsersScreen.kt
+### ui/UsersScreen.kt
 - Namen: Prikaz vseh uporabnikov v UI kot seznam kartic z možnostjo iskanja, brisanja in (pripravljeno za) urejanje.
 - Način: Zaslon uporablja Jetpack Compose state management + UserRepository za pridobivanje podatkov iz backend API-ja.
 
-# State management
+State management
 - Namen: Upravljanje UI stanja (loading, error, search, delete flow).
 - Način: Uporablja remember { mutableStateOf(...) } in LaunchedEffect za inicialni fetch podatkov.
 
