@@ -10,10 +10,10 @@ Backend:
 - [Feature avtentifikacija‐avtorizacija](Feature-avtentifikacija‐avtorizacija)
 - [Feature ktor‐server](Feature-ktor‐server)
 - [Feature user](Feature-user)
+- [Feature server](Feature-server)
 
 DesktopApp:
 - [Feature scraper](Feature-scraper)
-- [Feature server](Feature-server)
 - [Feature desktop‐structure](Feature-desktop‐structure)
 - [Feature ApiService](Feature-ApiService)
 - [Feature UserKotlin](Feature-UserKotlin)
