@@ -1,4 +1,4 @@
-# Trips – Dokumentacija implementacije (Kotlin / Compose Desktop)
+# Trips – Dokumentacija implementacije (Matija Dukarić)
  
 ## Navigacija
 - [Trips model](#commit-scrum-74-trips-model)
