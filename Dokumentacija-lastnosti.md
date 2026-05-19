@@ -17,3 +17,4 @@ DesktopApp:
 - [Feature desktop‐structure](Feature-desktop‐structure)
 - [Feature ApiService](Feature-ApiService)
 - [Feature UserKotlin](Feature-UserKotlin)
+- [Feature Trips](Feature-Trips-DesktopApp)
