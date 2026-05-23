@@ -4,6 +4,8 @@
 - [Skraper Visit Postojna (Luka Manfreda)](#scrum-43-skraper-visit-postojnaluka-manfreda)
 - [Skraper Visit Ljubljana (Matija Dukarić)](#scrum-39-skraper-visit-ljubljana-matija-dukarić)
 - [Skraper Visit Koper (Matija Dukarić)](#scrum-41-skraper-visit-koper-matija-dukarić)
+- [Skraper Visit Kranj (Maj Donko)](#scrum-42-scraper-visit-kranj-maj-donko)
+- [Skraper Visit Murska Sobota (Maj Donko)](#scrum-44-scraper-visit-murska-sobota-maj-donko)
 - [Pridobivanje opisa mesta Wikipedia API (Matija Dukarić)](#scrum-38-pridobivanje-opisa-mesta-wikipedia-api-matija-dukarić)
 
 ---
@@ -90,7 +92,30 @@ Razčlenjeni podatki se shranijo kot objekti tipa `Event` in serializirajo v JSO
 Enako kot `scrapeLjubljana()` — funkcija se kliče kot del backend opravila za periodično osveževanje podatkov. Izhodni JSON se posreduje naprej v bazo ali neposredno kot API odgovor frontendu.
  
 ---
- 
+## SCRUM-42 Scraper Visit Kranj (Maj Donko)
+
+### composeApp/src/jvmMain/kotlin/org/dropinslovenia/desktop/mainScraper.kt
+- Namen: Scrape dogodke iz `visitkranj.com`.
+- Način:
+  - Selenium `ChromeDriver` (headless)
+  - počaka na `.jet-listing-grid__item`
+  - iz HTML-ja parsira date/time + title + link
+  - sestavi `Event` objekte in jih serializira v JSON
+
+
+---
+
+## SCRUM-44 Scraper Visit Murska Sobota (Maj Donko)
+
+### composeApp/src/jvmMain/kotlin/org/dropinslovenia/desktop/mainScraper.kt
+- Namen: Scrape dogodke iz `visitmurskasobota.si`.
+- Način:
+  - Selenium `ChromeDriver` (headless)
+  - počaka na `.dogodki-col`
+  - parsira datum v slovenskem formatu (npr. “30 april, 2026 ob 10:00”) in mapira mesece na številke
+  - sestavi `Event` in serializira v JSON
+
+---
 ## SCRUM-38 Pridobivanje opisa mesta (Wikipedia API) (Matija Dukarić)
  
 Funkcija `scrapeCityDescription(citySlug: String)` pridobi kratek opis poljubnega mesta s Slovenskega Wikipedie in ga shrani kot strukturiran objekt.
@@ -117,3 +142,5 @@ Objekt se serializira v JSON format z knjižnico `kotlinx.serialization`.
 ### Uporaba
  
 Funkcija sprejme `citySlug` kot parameter (npr. `"Ljubljana"`, `"Koper"`, `"Oplotnica"`) in se kliče za pridobitev opisov mest, ki se prikažejo v aplikaciji ob podrobnostih destinacije. Ker gre za statičen REST API klic brez JavaScripta, ne potrebuje Seleniuma.
+
+
