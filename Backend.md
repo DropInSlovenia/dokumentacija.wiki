@@ -2,3 +2,4 @@
 - [Feature Trips](Feature-trips)
 - [Feature avtentifikacija‐avtorizacija](Feature-avtentifikacija‐avtorizacija)
 - [Feature ktor‐server](Feature-ktor‐server)
+- [Feature Websockets](Feature-Websockets)
