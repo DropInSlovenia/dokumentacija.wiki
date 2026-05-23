@@ -1,4 +1,4 @@
-# Feature: Scraper UI + Events/Wiki (desktopApp)
+# Feature: Events/Wiki (desktopApp)
 ## Branch: feature/Scraper-page (Maj Donko)
 
 ## Commit: SCRUM-80 ScraperRepository (Maj Donko)
