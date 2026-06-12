@@ -20,8 +20,6 @@ Predpogoj: aplikacija teče in je odprta na [http://localhost:3001](http://local
 
 **Rezultat:** Uporabnik vidi pregled ponudbe izbranega kraja brez brskanja po ločenih virih.
 
-> 📷 *Sem dodaj sliko: zemljevid Bleda z označkami hotelov/restavracij + odprta podrobnost.*
-
 ---
 
 ## UC2 — Ogled aktualnih dogodkov v mestu
