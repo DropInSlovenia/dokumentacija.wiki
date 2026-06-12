@@ -15,7 +15,6 @@ Ta stran novemu uporabniku omogoči, da DropInSlovenia postavi in se prvič prij
 | Brskalnik | Chrome / Firefox / Edge (zadnja različica) | enako |
 | Dostop do interneta | da (Google Places, MongoDB Atlas, OSRM) | da |
 
-> 📷 *Sem dodaj sliko: rezultat ukaza `docker --version` in `node --version` za potrditev namestitve.*
 
 ---
 
@@ -76,7 +75,6 @@ Ko se v terminalu izpiše `Server listening on port 3000`, je sistem pripravljen
 
 ➡️ **Odpri brskalnik na [http://localhost:3001](http://localhost:3001)**
 
-> 🎥 *Sem dodaj kratek video: `docker compose up` do uspešnega zagona in odprtja strani.*
 
 ---
 
@@ -113,7 +111,7 @@ cd PrincipiProjekt/desktopApp
 ./gradlew :composeApp:run
 ```
 
-> 📷 *Sem dodaj sliko: glavno okno administracijske aplikacije (seznam uporabnikov / potovanj).*
+
 
 ---
 
@@ -124,7 +122,7 @@ cd PrincipiProjekt/desktopApp
 3. Sistem te samodejno prijavi (izda *access* in *refresh* token, JWT) in te preusmeri na zemljevid.
 4. Ob naslednjem obisku se prijaviš prek **Prijava** z e-pošto in geslom.
 
-> 📷 *Sem dodaj sliki: obrazec za registracijo in obrazec za prijavo.*
+
 
 **Brez prijave** so na voljo zemljevid, iskanje krajev, hoteli/restavracije, dogodki in priporočila. **Prijava** dodatno omogoča: shranjevanje v profil, načrtovanje potovanj in vodenje v živo.
 
