@@ -34,7 +34,7 @@ Predpogoj: aplikacija teče in je odprta na [http://localhost:3001](http://local
 
 **Rezultat:** Uporabnik dobi seznam aktualnih dogodkov in lahko obisk uskladi z dogajanjem.
 
-> 📷 *Sem dodaj sliko: seznam dogodkov za izbrano mesto.*
+
 
 ---
 
@@ -50,7 +50,7 @@ Predpogoj: aplikacija teče in je odprta na [http://localhost:3001](http://local
 
 **Rezultat:** Uporabnik prejme personalizirane predloge in zgradi lasten seznam priljubljenih za prihodnje načrtovanje.
 
-> 📷 *Sem dodaj sliki: zavihek Predlogi in stran Profil s shranjenimi vsebinami.*
+
 
 ---
 
@@ -66,7 +66,7 @@ Predpogoj: aplikacija teče in je odprta na [http://localhost:3001](http://local
 
 **Rezultat:** Uporabnik ima shranjen načrt poti, ki ga lahko kadarkoli ureja ali deli z drugimi.
 
-> 🎥 *Sem dodaj video: ustvarjanje potovanja od »Novo potovanje« do prikaza poti na zemljevidu.*
+
 
 ---
 
@@ -83,7 +83,7 @@ Predpogoj: aplikacija teče in je odprta na [http://localhost:3001](http://local
 
 **Rezultat:** Uporabnik je voden po načrtovani poti v realnem času in sproti obveščen o aktualnem dogajanju — naloga (izlet) je zaključena.
 
-> 🎥 *Sem dodaj video: aktivno vodenje z osvežujočo razdaljo/ETA in prikazom obvestila o dogodku.*
+
 
 ---
 
