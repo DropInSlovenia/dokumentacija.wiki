@@ -279,3 +279,204 @@ Absolutno pozicioniran gumb (`‹` / `›`) se horizontalno premakne skupaj s pa
 ### Koordinatni sistem
  
 Enako kot drugod v projektu: vse koordinate v storih so `[lon, lat]` (GeoJSON format). `LokacijaTab` in `StopFormBanner` za prikaz in izračun latitude-a kličeta `toLat(coords)`, ki vrne `coords[1]`.
+
+# Feature: Levi panel – Lokacija tab
+ 
+**Commit:** SCRUM-134 Levi panel – Lokacija tab
+ 
+---
+ 
+## Pregled sprememb
+ 
+Ta commit implementira FE-11 — Lokacija tab, ki je bil v prejšnjem commitu samo placeholder. Dodan je tudi renaming komponent iz slovenščine v angleščino (`PredlogiTab` → `ProposalTab`, `LokacijaTab` → `LocationTab`, `EventiTab` → `EventTab`). `app/page.tsx` je bil povrnjen na stub (`Home`), saj je dejanski app shell verjetno premaknjen drugam.
+ 
+---
+ 
+## `app/page.tsx`
+ 
+* **Sprememba:** Datoteka je povrnjena na minimalni stub — vsebina app shella (mapa + levi panel + `ToastProvider`) je bila odstranjena.
+```tsx
+export default function Home() {
+  return <div>Home page/landing page</div>;
+}
+```
+ 
+---
+ 
+## `components/panels/LeftPanel.tsx`
+ 
+### Preimenovanje komponent
+ 
+Komponente so bile preimenovane iz slovenščine v angleščino za konsistentnost:
+ 
+| Staro ime | Novo ime |
+|---|---|
+| `PredlogiTab` | `ProposalTab` |
+| `LokacijaTab` | `LocationTab` |
+| `EventiTab` | `EventTab` |
+ 
+---
+ 
+### `LocationTab` (prej `LokacijaTab`)
+ 
+* **Namen:** Prikaže podrobne informacije o kliknjenem mestu na mapi — koordinate, Wikipedia opis in bližnje lokacije (restavracije, nastanitve).
+* **Sprememba:** Prej je bila komponenta minimalni placeholder (samo koordinate + opomba za FE-11). Zdaj sprejme `wiki`, `nearby`, `loading` in `error` kot props iz `LeftPanel`.
+**Props:**
+ 
+```ts
+{
+  coords: LonLat | null;
+  wiki: { title: string; extract: string } | null;
+  nearby: any[];
+  loading: boolean;
+  error: string | null;
+}
+```
+ 
+**Stanja prikaza:**
+ 
+| Stanje | Prikaz |
+|---|---|
+| `coords === null` | `EmptyState` z navodilom "Klikni na mapo" |
+| `loading === true` | `LoadingState` (skeleton) |
+| `error !== null` | `EmptyState` z emoji ⚠️ in opisom napake |
+| `wiki !== null` | Naslov + kratek opis kraja |
+| `nearby.length > 0` | Seznam bližnjih lokacij grupiranih po kategoriji |
+| `nearby.length === 0` | `EmptyState` "Ni bližnjih lokalov ali hotelov." 🏜️ |
+ 
+**Kategorizacija bližnjih lokacij:**
+ 
+Bližnje lokacije se filtrirajo in grupirajo po `CATEGORIES[]` znotraj komponente:
+ 
+```ts
+const CATEGORIES = [
+  {
+    key: "restaurants",
+    label: "🍽️ Restavracije",
+    match: (p) => p.amenity && ["restaurant", "fast_food", "food_court"].includes(p.amenity),
+  },
+  {
+    key: "hotels",
+    label: "🏨 Nastanitve",
+    match: (p) => p.tourism && ["hotel", "motel", "hostel", "guest_house", "apartment"].includes(p.tourism),
+  },
+];
+```
+ 
+Vsaka lokacija prikaže ime, razdaljo v metrih, delovni čas in kuhinjo (če obstajajo):
+ 
+```tsx
+<p>{place.name ?? "Brez imena"}</p>
+<p>{place.distance_m}m</p>        // opcijsko
+<p>🕐 {place.opening_hours}</p>   // opcijsko
+<p>🍴 {place.cuisine}</p>         // opcijsko
+```
+ 
+---
+ 
+### `locationData` state in data fetching
+ 
+Celoten data fetching za Lokacija tab živi v `LeftPanel` kot lokalni state `locationData`:
+ 
+```ts
+const [locationData, setLocationData] = useState<{
+  wiki: { title: string; extract: string } | null;
+  nearby: any[];
+  loading: boolean;
+  error: string | null;
+  lastCoords: LonLat | null;
+}>({ wiki: null, nearby: [], loading: false, error: null, lastCoords: null });
+```
+ 
+`lastCoords` se uporablja za deduplication — fetch se ne sproži, če se koordinate niso spremenile:
+ 
+```ts
+if (
+  locationData.lastCoords &&
+  locationData.lastCoords[0] === clickedLocation[0] &&
+  locationData.lastCoords[1] === clickedLocation[1]
+) return;
+```
+ 
+**Debounce:** Fetch se sproži z 300ms zakasnitvijo, da se izogne nepotrbneim klici med hitrim klikanjem po mapi:
+ 
+```ts
+const timer = setTimeout(async () => {
+  // ... fetch
+}, 300);
+return () => {
+  cancelled = true;
+  clearTimeout(timer);
+};
+```
+ 
+**Paralelni fetch z `Promise.allSettled`:**
+ 
+Oba zahtevka (Wikipedia + bližnje lokacije) se sprožita hkrati. `Promise.allSettled` zagotavlja, da napaka enega ne blokira drugega — vsak rezultat se obravnava neodvisno:
+ 
+```ts
+const [wikiResult, nearbyResult] = await Promise.allSettled([
+  // 1. Wikipedia / city opis
+  (async () => {
+    // Nominatim reverse geocoding → ime mesta
+    const geo = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+    const geoData = await geo.json();
+    const city = geoData.address?.city || geoData.address?.town
+               || geoData.address?.village || geoData.address?.municipality
+               || geoData.address?.county;
+    if (!city) return null;
+    // Backend API → opis mesta
+    const res = await apiClient.get(`/api/city/${city.replace(/\s+/g, "_")}`);
+    return { title: res.data.city, extract: res.data.description };
+  })(),
+ 
+  // 2. Bližnje lokacije
+  (async () => {
+    const res = await apiClient.get(
+      `/api/nearby?lat=${lat}&lon=${lon}&categories=restaurants,hotels&radius=200`
+    );
+    return res.data.places ?? [];
+  })(),
+]);
+```
+ 
+**Wikipedia pipeline podrobno:**
+ 
+Nominatim vrne strukturiran `address` objekt. Iskanje mesta poteka po prioriteti: `city` → `town` → `village` → `municipality` → `county`. Ime mesta se nato pošlje na `/api/city/:slug` (backend), ki vrne Wikipedia opis. Presledki v imenu se zamenjajo z `_` za URL slug.
+ 
+**Error handling:**
+ 
+| Situacija | Rezultat |
+|---|---|
+| `wikiResult.status === "rejected"` | `wiki` se nastavi na `null` (brez prikaza, brez napake) |
+| `nearbyResult.status === "rejected"` | `error` se nastavi na `"Napaka pri nalaganju bližnjih lokacij."` |
+| Oba uspeta | Normalni prikaz |
+ 
+Wiki napaka je tiha (ne prikaže error statea) — če Wikipedia podatkov ni, se preprosto ne prikaže nič.
+ 
+**`cancelled` flag** prepreči race condition: če se `clickedLocation` spremeni preden se fetch zaključi, se rezultat zavrže:
+ 
+```ts
+let cancelled = false;
+// ...
+if (!cancelled) {
+  setLocationData({ ... });
+}
+```
+ 
+---
+ 
+### State management — razširitev
+ 
+`locationData` je lokalni state `LeftPanel` (ne Zustand) — podatki so vezani na življenjski cikel komponente in se ne rabijo deliti med drugimi komponentami.
+ 
+Posodobljeni pregled state-a:
+ 
+| State | Tip | Kdo piše | Kdo bere |
+|---|---|---|---|
+| `leftPanelOpen` | `uiStore` | `LeftPanel` (toggle) | `LeftPanel` |
+| `activeTab` | `uiStore` | `LeftPanel`, `MapView.ClickHandler`, `handleDestinationClick` | `LeftPanel` |
+| `isEditingTrip` | `uiStore` | zunanji (trip editor) | `LeftPanel` |
+| `activeTripId` | `uiStore` | zunanji (trip editor) | `StopFormBanner` |
+| `clickedLocation` | `mapStore` | `MapView.ClickHandler`, `handleDestinationClick` | `LocationTab`, `EventTab`, `StopFormBanner` |
+| `locationData` | lokalni `useState` | `LeftPanel` (useEffect ob spremembi `clickedLocation`) | `LocationTab` |
