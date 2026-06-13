@@ -480,3 +480,330 @@ Posodobljeni pregled state-a:
 | `activeTripId` | `uiStore` | zunanji (trip editor) | `StopFormBanner` |
 | `clickedLocation` | `mapStore` | `MapView.ClickHandler`, `handleDestinationClick` | `LocationTab`, `EventTab`, `StopFormBanner` |
 | `locationData` | lokalni `useState` | `LeftPanel` (useEffect ob spremembi `clickedLocation`) | `LocationTab` |
+
+# Feature: Levi panel – Eventi tab + Stop Creation Mode
+ 
+**Commit:** Levi panel – Eventi tab + Stop Creation Mode (2 merga)
+ 
+---
+ 
+## Pregled sprememb
+ 
+Ta commit prinaša več vzporednih izboljšav:
+ 
+1. **`/api/places/resolve`** — nov API klic ki identificira POI pod kliknjeno točko
+2. **Resolved POI kartica** — prikaz Google Places podatkov (ime, naslov, ocena, slika)
+3. **Nominatim naslov** — prikaz ulice in mesta kadar ni POI
+4. **`CollapsibleDescription`** — Wikipedia opis zložen na 2 stavka z "Prikazuj več"
+5. **Stop Creation Mode** — `StopFormBanner` nadomeščen z enostavnim gumbom `+ Dodaj kot stop`
+6. **`triggerAddStop`** signal — uiStore signal namesto direktnega API klica iz panela
+7. **Paralelni fetch razširjen** — dodan `resolveResult` v `Promise.allSettled`
+8. **`EventTab`** — implementiran iz placeholderja, z dropdown za izbiro mesta
+9. **`MapRegistrar`** — nova komponenta za registracijo Leaflet instance v `window.__leafletMap`
+10. **`PlaceMarker`** — rumeni marker na mapi za izbrani POI
+11. **`mapStore`** — dodana `selectedPoi` in `selectedPlace` polja
+---
+ 
+## `app/app/page.tsx`
+ 
+* **Sprememba:** Datoteka je obnovljena z minimalnim app shellom — `MapView` + `LeftPanel` v `relative h-screen` wrапperju. `ToastProvider` je tokrat izpuščen iz layouta (verjetno premaknjen višje v tree).
+```tsx
+export default function App() {
+  return (
+    <div className="relative h-screen w-full overflow-hidden">
+      <MapView />
+      <LeftPanel />
+    </div>
+  );
+}
+```
+ 
+---
+ 
+## `components/map/MapView.tsx`
+ 
+### `MapRegistrar` (novo)
+ 
+Nova notranja komponenta ki registrira Leaflet map instanco v `window.__leafletMap` ob mountu. To omogoča komponentam izven React-Leaflet tree (npr. `LeftPanel`) da kličejo metode mape brez prop drilling.
+ 
+```tsx
+function MapRegistrar() {
+  const map = useMap();
+  useEffect(() => {
+    (window as any).__leafletMap = map;
+  }, [map]);
+  return null;
+}
+```
+ 
+> Workaround je potreben ker `useMap()` deluje samo znotraj `<MapContainer>` — `LeftPanel` je izven tega konteksta.
+ 
+### `ClickHandler` (sprememba)
+ 
+Ob kliku na mapo se zdaj zoom minimalno nastavi na 15 (prej je ostal na trenutnem zoomu):
+ 
+```tsx
+// prej
+map.setView([e.latlng.lat, e.latlng.lng], map.getZoom());
+ 
+// zdaj
+map.setView([e.latlng.lat, e.latlng.lng], Math.max(map.getZoom(), 15));
+```
+ 
+Dodan je tudi `setSelectedPlace(null)` ob kliku — prejšnji izbrani POI se počisti.
+ 
+### `PlaceMarker` (novo)
+ 
+Nova notranja komponenta ki riše rumen marker na mapi za trenutno izbrani POI (`mapStore.selectedPlace`). Ob spremembi `selectedPlace` pobriše stari marker in nariše novega.
+ 
+```tsx
+function PlaceMarker() {
+  const map = useMap();
+  const selectedPlace = useMapStore((s) => s.selectedPlace);
+  const markerRef = useRef<L.Marker | null>(null);
+ 
+  useEffect(() => {
+    markerRef.current?.remove();
+    if (!selectedPlace) return;
+    // rumen DivIcon marker
+    markerRef.current = L.marker([selectedPlace.lat, selectedPlace.lon], { icon })
+      .bindPopup(`<strong>${selectedPlace.name ?? "Kraj"}</strong>`)
+      .addTo(map)
+      .openPopup();
+    return () => { markerRef.current?.remove(); };
+  }, [selectedPlace]);
+ 
+  return null;
+}
+```
+ 
+Marker je vizualno ločen od stop markerjev — rumena barva (`#EAB308`) z drop-shadow.
+ 
+---
+ 
+## `components/panels/LeftPanel.tsx`
+ 
+### `CollapsibleDescription` (novo)
+ 
+Nova pomožna komponenta za prikaz daljših besedil (Wikipedia opisi) z možnostjo razširitve. Besedilo se razdeli na stavke z regex `/[^.!?]+[.!?]+/g`, privzeto sta prikazana prva dva.
+ 
+```tsx
+function CollapsibleDescription({ text }: { text: string }) {
+  const [expanded, setExpanded] = useState(false);
+  const sentences = text.match(/[^.!?]+[.!?]+/g) ?? [text];
+  const preview = sentences.slice(0, 2).join(" ");
+  const hasMore = sentences.length > 2;
+ 
+  return (
+    <div className="text-xs text-gray-600 leading-relaxed">
+      <p>{expanded ? text : preview}</p>
+      {hasMore && (
+        <button onClick={() => setExpanded((v) => !v)}>
+          {expanded ? "Prikazuj manj" : "Prikazuj več..."}
+        </button>
+      )}
+    </div>
+  );
+}
+```
+ 
+---
+ 
+### `LocationTab` (razširitev)
+ 
+Dobi tri nove propse: `resolved`, `street`, `addressCity`.
+ 
+**Razširjene kategorije bližnjih lokacij:**
+ 
+Prej sta bili samo 2 kategoriji, zdaj jih je 8:
+ 
+| Kategorija | Label | OSM filter |
+|---|---|---|
+| `restaurants` | 🍽️ Restavracije | `amenity`: restaurant, fast_food, food_court, cafe, bar |
+| `hotels` | 🏨 Nastanitve | `tourism`: hotel, motel, hostel, guest_house, apartment |
+| `museums` | 🏛️ Muzeji | `tourism`: museum |
+| `monuments` | 🗿 Spomeniki & Znamenitosti | `tourism`: monument, memorial, attraction, artwork, viewpoint |
+| `nature` | 🌿 Narava & Parki | `leisure`: park, nature_reserve, garden |
+| `churches` | ⛪ Cerkve & Kapele | `amenity`: place_of_worship ali `building`: church, chapel, cathedral |
+| `castles` | 🏰 Gradovi & Trdnjave | `historic`: castle, fort, ruins, archaeological_site |
+| `transport` | 🚌 Prevoz | `amenity`: bus_station, taxi, ferry_terminal |
+ 
+**Resolved POI kartica:**
+ 
+Kadar `/api/places/resolve` vrne `resolved: true`, se prikaže kartica z Google Places podatki:
+ 
+```tsx
+{!loading && resolved?.resolved && (
+  <div className="border border-blue-100 bg-blue-50 rounded-xl p-3">
+    <p>{resolved.google?.displayName?.text ?? resolved.osm?.name}</p>
+    <p>{resolved.google?.formattedAddress}</p>
+    <p>★ {resolved.google?.rating}</p>
+    <img src={`https://places.googleapis.com/v1/${photo.name}/media?...`} />
+  </div>
+)}
+```
+ 
+Slika se naloži direktno iz Google Places API z `NEXT_PUBLIC_GOOGLE_PLACES_KEY`.
+ 
+**Nominatim naslov (fallback):**
+ 
+Kadar ni resolved POI, se prikaže ulica in mesto iz Nominatim reverse geocodinga:
+ 
+```tsx
+{!loading && !resolved?.resolved && (street || addressCity) && (
+  <div className="border border-gray-100 bg-gray-50 rounded-xl p-3">
+    <p>{street}</p>      {/* npr. "Prešernova 1" */}
+    <p>{addressCity}</p> {/* npr. "Ljubljana" */}
+  </div>
+)}
+```
+ 
+**Klikabilne lokacije:**
+ 
+Vsaka lokacija v seznamu je zdaj klikabilna — ob kliku se mapa z `flyTo` animira na lokacijo (zoom 18), izbrana lokacija se vizualno označi (modra obroba), in `onPlaceClick` nastavi `selectedPlace` v `mapStore`:
+ 
+```tsx
+onClick={() => {
+  if (selectedId === place.id) {
+    setSelectedId(null);
+    onPlaceClick(null); // deselect
+  } else {
+    setSelectedId(place.id);
+    map.flyTo([place.lat, place.lon], 18, { duration: 0.8, paddingTopLeft: [320, 0] });
+    onPlaceClick(place);
+  }
+}}
+```
+ 
+`paddingTopLeft: [320, 0]` kompenzira levi panel (320px širok) da je marker viden na zaslonu.
+ 
+**Wikipedia opis** je zdaj prikazan prek `<CollapsibleDescription>` namesto navadnega `<p>`.
+ 
+---
+ 
+### `EventTab` (implementacija)
+ 
+Prej placeholder, zdaj polno implementiran tab z dropdown za izbiro mesta in fetchom dogodkov.
+ 
+**Mesta:** hardcodiran seznam 6 mest (`EVENT_CITIES`):
+ 
+```ts
+const EVENT_CITIES = ["Ljubljana", "Maribor", "Koper", "Kranj", "Postojna", "Murska Sobota"];
+```
+ 
+**Data fetching:** ob vsaki spremembi izbranega mesta se sproži fetch na `/api/events/:city`:
+ 
+```ts
+useEffect(() => {
+  let cancelled = false;
+  async function fetchEvents() {
+    const res = await apiClient.get<{ events: Event[] }>(`/api/events/${city}`);
+    if (!cancelled) setEvents(res.data.events ?? []);
+  }
+  fetchEvents();
+  return () => { cancelled = true; };
+}, [city]);
+```
+ 
+**`Event` interface:**
+ 
+```ts
+interface Event {
+  title: string;
+  startDate?: string;
+  endDate?: string;
+  url?: string;
+}
+```
+ 
+Vsak dogodek prikaže naslov, datum (formatiran z `toLocaleDateString("sl-SI")`) in opcijski link "Več info →".
+ 
+---
+ 
+### Stop Creation Mode (sprememba)
+ 
+`StopFormBanner` komponenta je **odstranjena**. Nadomeščena je z enostavnim gumbom ki sproži `triggerAddStop()` signal iz `uiStore`:
+ 
+```tsx
+// prej
+<StopFormBanner coords={clickedLocation} tripId={activeTripId} onAdded={() => setClickedLocation(null)} />
+ 
+// zdaj
+<div className="m-3 flex-shrink-0">
+  <button onClick={() => triggerAddStop()} className="w-full py-2.5 bg-blue-600 ...">
+    + Dodaj kot stop
+  </button>
+</div>
+```
+ 
+`triggerAddStop` je signal v `uiStore` — logika dodajanja stopa (API klic, toast, čiščenje statea) je premaknjena iz `LeftPanel` v komponento ki ureja potovanje (TripEditor). S tem `LeftPanel` ne pozna implementacijskih detajlov trip editinga.
+ 
+---
+ 
+### `locationData` state — razširitev
+ 
+Dodata sta dve novi polji:
+ 
+```ts
+const [locationData, setLocationData] = useState<{
+  wiki: { title: string; extract: string } | null;
+  nearby: any[];
+  loading: boolean;
+  error: string | null;
+  lastCoords: LonLat | null;
+  resolved: any | null;   // novo – rezultat /api/places/resolve
+  street: string | null;  // novo – ulica iz Nominatim
+  addressCity: string | null; // novo – mesto iz Nominatim
+}>({ ... });
+```
+ 
+### Paralelni fetch — razširitev
+ 
+`Promise.allSettled` zdaj čaka na **3 klice** namesto 2. Wiki klic je razširjen da poleg Wikipedia podatkov vrne tudi `street` in `addressCity` iz Nominatim odgovora:
+ 
+```ts
+const [wikiResult, nearbyResult, resolveResult] = await Promise.allSettled([
+  // 1. Nominatim reverse geocoding → ulica + mesto + wiki opis
+  (async () => {
+    const geoData = await fetch(`https://nominatim.openstreetmap.org/reverse?...&addressdetails=1`).then(r => r.json());
+    const street = [geoData.address?.road, geoData.address?.house_number].filter(Boolean).join(" ") || null;
+    const addressCity = geoData.address?.city ?? geoData.address?.town ?? geoData.address?.village ?? null;
+    // ... wiki fetch
+    return { wiki: wikiData, street, addressCity };
+  })(),
+ 
+  // 2. Bližnje lokacije (/api/nearby) — razširjen radius 500m, dodane kategorije
+  (async () => {
+    const res = await apiClient.get(`/api/nearby?...&categories=restaurants,hotels,museums,monuments,castles&radius=500`);
+    return res.data.places ?? [];
+  })(),
+ 
+  // 3. NOVO: POI resolve (/api/places/resolve)
+  (async () => {
+    const res = await apiClient.get(`/api/places/resolve?lat=${lat}&lon=${lon}`);
+    return res.data;
+  })(),
+]);
+```
+ 
+Če `resolveResult` vrne `resolved: true` in `osm?.name`, se avtomatsko nastavi `selectedPlace` v `mapStore` — marker se takoj prikaže na mapi.
+ 
+---
+ 
+## `store/mapStore.ts`
+ 
+Dodani sta dve novi polji:
+ 
+| Polje | Tip | Namen |
+|---|---|---|
+| `selectedPlace` | `{ lat, lon, name: string \| null } \| null` | Izbrani POI za prikaz `PlaceMarker` na mapi |
+| `selectedPoi` | `{ lat, lon, name: string } \| null` | Rezervirano za prihodnje — ločeno od `selectedPlace` |
+ 
+```ts
+selectedPlace: null,
+setSelectedPlace: (place) => set({ selectedPlace: place }),
+selectedPoi: null,
+setSelectedPoi: (poi) => set({ selectedPoi: poi }),
+```
+ 
+> `selectedPlace` in `selectedPoi` sta trenutno ločeni polji z rahlo različnima tipoma (`name: string | null` vs `name: string`). Konsolidacija je načrtovana.
