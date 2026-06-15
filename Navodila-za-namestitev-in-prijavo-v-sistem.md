@@ -136,4 +136,4 @@ cd PrincipiProjekt/desktopApp
 
 ---
 
-➡️ Nadaljuj na stran **[Ključni primeri uporabe](Ključni primeri uporabe)**.
+➡️ Nadaljuj na stran **[Ključni-primeri-uporabe](Ključni-primeri-uporabe)**.
