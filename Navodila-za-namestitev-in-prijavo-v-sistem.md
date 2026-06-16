@@ -2,6 +2,8 @@
 
 Ta stran novemu uporabniku omogoči, da DropInSlovenia postavi in se prvič prijavi. Aplikacijo je mogoče pognati na dva načina: **(A) z Dockerjem** (priporočeno, najhitreje) ali **(B) ročno** za razvoj. Za samo *uporabo* rešitve zadošča možnost A.
 
+> 🌐 **Že nameščena različica (v živo):** če aplikacije ne želiš postavljati lokalno, je nameščena na produkcijskem strežniku (Azure VM) in dostopna na **[http://68.210.138.63:3001/app](http://68.210.138.63:3001/app)** (backend API teče na `http://68.210.138.63:3000`).
+
 ---
 
 ## 2.1 Sistemske zahteve
@@ -10,48 +12,59 @@ Ta stran novemu uporabniku omogoči, da DropInSlovenia postavi in se prvič prij
 |---|---|---|
 | Operacijski sistem | Windows 10/11, macOS ali Linux | enako |
 | Docker | Docker Desktop ≥ 24 | – |
-| Node.js | – | ≥ 20 LTS + npm |
-| Java (JDK) | – | JDK 17+ (za Kotlin/Ktor servis) |
+| Node.js | – | ≥ 20 LTS + npm (CI uporablja 22) |
+| Java (JDK) | – | JDK 21 (za Kotlin/Ktor servis; kot v CI) |
 | Brskalnik | Chrome / Firefox / Edge (zadnja različica) | enako |
-| Dostop do interneta | da (Google Places, MongoDB Atlas, OSRM) | da |
+| Dostop do interneta | da (Google Places, MongoDB Atlas, OSRM, OpenStreetMap) | da |
 
+> 📷 *Sem dodaj sliko: rezultat ukaza `docker --version` in `node --version` za potrditev namestitve.*
 
 ---
 
 ## 2.2 Pridobitev kode
 
-Repozitorij vsebuje tri komponente: **frontend** (webApp), **backend** (backendProjekt) in **PrincipiProjekt/desktopApp** (Kotlin servis + administracija).
+Repozitorij vsebuje tri komponente: **frontend** (Next.js), **backend** (Node API) in **PrincipiProjekt/desktopApp** (Kotlin servis + administracija).
 
 ```bash
 git clone <URL-repozitorija> DropInSlovenia
 cd DropInSlovenia
 ```
 
+> ℹ️ Build konteksti v `docker-compose.yml` kažejo na mape `webApp/` (frontend), `backendProjekt/` (backend) in `PrincipiProjekt/desktopApp/` (Kotlin). Če uporabljaš Docker, poskrbi, da so repozitoriji klonirani pod temi imeni (ali ustrezno prilagodi `docker-compose.yml`).
+
 ---
 
 ## 2.3 Nastavitev okoljskih spremenljivk (`.env`)
 
-V korenu projekta ustvari datoteko `.env` (predlogo najdeš v `backend/.env.example`). Ključne vrednosti:
+V korenu projekta ustvari datoteko `.env`. Ključne vrednosti:
 
 ```env
-# Frontend
+# Frontend (Next.js)
 NEXT_PUBLIC_API_URL=http://localhost:3000
-NEXT_PUBLIC_WS_URL=ws://localhost:3000/live
+# Odjemalec povezavi sam doda "/live" – tukaj NE pripiši poti.
+NEXT_PUBLIC_WS_URL=ws://localhost:3000
 
-# Backend
+# Backend (Node API)
 PORT=3000
 MONGODB_URI=mongodb+srv://<uporabnik>:<geslo>@<cluster>.mongodb.net/dropinslovenia
 JWT_SECRET=<močna-skrivnost>
 ACCESS_TOKEN_SECRET=<skrivnost-1>
 REFRESH_TOKEN_SECRET=<skrivnost-2>
 CORS_ORIGIN=http://localhost:3001
-KOTLIN_SERVICE_URL=http://kotlin-server:8080
+KOTLIN_SERVICE_URL=http://kotlin-server:8080   # ročni zagon: http://localhost:8080
 
-# Kotlin servis
+# Kotlin servis (scraping + Google Places)
 GOOGLE_PLACES_KEY=<tvoj-Google-Places-API-ključ>
+
+# Namizna administracija (povezava na backend)
+API_BASE_URL=http://kotlin-server:8080/
+AUTH_EMAIL=<admin-email>
+AUTH_PASSWORD=<admin-geslo>
 ```
 
-> ⚠️ Brez veljavnega `GOOGLE_PLACES_KEY` aplikacija deluje, a ne prikaže hotelov/restavracij. `MONGODB_URI` mora kazati na delujočo bazo (MongoDB Atlas ali lokalni Mongo).
+> ⚠️ Brez veljavnega `GOOGLE_PLACES_KEY` aplikacija deluje, a ne prikaže dodatnih podrobnosti krajev (ocene, naslovi). `MONGODB_URI` mora kazati na delujočo bazo (MongoDB Atlas ali lokalni Mongo).
+>
+> 🔐 **Ne objavljaj prave `.env` datoteke** (gesla baze, JWT skrivnosti, API ključi). V repozitorij commitaj le predlogo brez pravih vrednosti.
 
 ---
 
@@ -73,8 +86,9 @@ Compose postavi vse tri storitve:
 
 Ko se v terminalu izpiše `Server listening on port 3000`, je sistem pripravljen.
 
-➡️ **Odpri brskalnik na [http://localhost:3001](http://localhost:3001)**
+➡️ **Odpri brskalnik na [http://localhost:3001](http://localhost:3001)** — koren te samodejno preusmeri na zemljevid **`/app`** ([http://localhost:3001/app](http://localhost:3001/app)).
 
+> 🎥 *Sem dodaj kratek video: `docker compose up` do uspešnega zagona in odprtja strani.*
 
 ---
 
@@ -111,29 +125,29 @@ cd PrincipiProjekt/desktopApp
 ./gradlew :composeApp:run
 ```
 
-
+> 📷 *Sem dodaj sliko: glavno okno administracijske aplikacije (seznam uporabnikov / potovanj).*
 
 ---
 
 ## 2.7 Registracija in prijava
 
-1. Odpri [http://localhost:3001](http://localhost:3001) in v meniju izberi **Registracija**.
+1. Odpri [http://localhost:3001/app](http://localhost:3001/app). V **uporabniškem meniju** (avatar zgoraj desno) izberi **Register**.
 2. Vnesi **e-pošto, geslo in prikazno ime (displayName)** ter potrdi.
-3. Sistem te samodejno prijavi (izda *access* in *refresh* token, JWT) in te preusmeri na zemljevid.
-4. Ob naslednjem obisku se prijaviš prek **Prijava** z e-pošto in geslom.
+3. Sistem te samodejno prijavi (izda *access* in *refresh* token, JWT) in te vrne na zemljevid.
+4. Ob naslednjem obisku se prijaviš prek avatarja → **Log in** z e-pošto in geslom.
 
+> 📷 *Sem dodaj sliki: obrazec za registracijo in obrazec za prijavo.*
 
-
-**Brez prijave** so na voljo zemljevid, iskanje krajev, hoteli/restavracije, dogodki in priporočila. **Prijava** dodatno omogoča: shranjevanje v profil, načrtovanje potovanj in vodenje v živo.
+**Brez prijave** so na voljo zemljevid, pregled krajev, hoteli/restavracije, dogodki in predlogi. **Prijava** dodatno omogoča: shranjevanje potovanj v profil, načrtovanje potovanj in vodenje v živo.
 
 ### Težave pri prijavi
 
 | Težava | Rešitev |
 |---|---|
 | »Napačen email ali geslo« | Preveri podatke; geslo je občutljivo na velike/male črke. |
-| »Uporabnik s tem emailom že obstaja« | Uporabi **Prijava** namesto registracije. |
+| »Uporabnik s tem emailom že obstaja« | Uporabi **Log in** namesto registracije. |
 | Stran se ne naloži | Preveri, da tečejo vse tri storitve in da je `NEXT_PUBLIC_API_URL` pravilen. |
 
 ---
 
-➡️ Nadaljuj na stran **[Ključni-primeri-uporabe](Ključni-primeri-uporabe)**.
+➡️ Nadaljuj na stran **[Ključni primeri uporabe](Kljucni-primeri-uporabe)**.
