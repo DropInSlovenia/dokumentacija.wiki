@@ -26,3 +26,4 @@ WebApp:
 - [Bugfix UI/UX in userflow (login, register, profile)](Bugfix-UI-UX-v-user-flow-(login-register-profile)-(webApp))
 - [MapView+StopMarkers+Polylines](MapView+StopMarkers+Polylines)
 - [Feature left‐panel](Feature-left‐panel)
+- [Feature right panel](Feature-right‐panel)
