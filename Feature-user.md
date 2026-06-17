@@ -105,3 +105,6 @@ router.put('/:id', updateUser);
 
 router.delete('/:id', deleteUser);
 ```
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
