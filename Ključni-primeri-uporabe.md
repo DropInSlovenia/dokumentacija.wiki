@@ -1,6 +1,6 @@
 # 3. Ključni primeri uporabe
 
-Spodaj je pet najpogostejših načinov uporabe DropInSlovenia, izpeljanih neposredno iz namena projekta (gl. *1. Projektne specifikacije*). Vsak primer je zapisan kot navodilo (tutorial) in opisuje potek dela **od prijave do zaključene naloge**, po obrazcu:
+Spodaj je pet najpogostejših načinov uporabe DropInSlovenia. Vsak primer je zapisan kot navodilo (tutorial) in opisuje potek dela **od prijave do zaključene naloge**, po obrazcu:
 
 > **Kaj uporabnik želi narediti → Koraki izvedbe → Rezultat**
 
