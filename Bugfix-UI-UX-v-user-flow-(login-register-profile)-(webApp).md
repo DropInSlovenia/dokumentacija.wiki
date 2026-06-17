@@ -42,3 +42,6 @@
 - Način:
   - doda `handleBack -> router.back()`
   - doda back gumb v header področje (absolute top-left) in wrapper nastavi na `relative`
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
