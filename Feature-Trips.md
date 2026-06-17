@@ -167,3 +167,6 @@ Router registrira poti in middleware — vsa logika je v controllerju.
 | DELETE | `/api/trips/:id` | Da | `deleteTrip` |
  
 > **Opomba:** `/nearby`, `/my` in `/:id/route/geojson` so definirani pred `/:id` — Express bi sicer te besede obravnaval kot vrednost za `:id` parameter.
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
