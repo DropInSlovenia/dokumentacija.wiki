@@ -1,4 +1,4 @@
-# 2. Ključni primeri uporabe
+# 3. Ključni primeri uporabe
 
 Spodaj je pet najpogostejših načinov uporabe DropInSlovenia. Vsak primer je zapisan kot navodilo (tutorial) in opisuje potek dela **od prijave do zaključene naloge**, po obrazcu:
 
@@ -116,8 +116,11 @@ Predpogoj: aplikacija teče in je odprta na [http://localhost:3001/app](http://l
 
 
 ---
-Prejšnja stran:
+Domov:
 - [Domov](Home)
 
-Naslednja stran:
+Prejšnja stran:
 - [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
+
+Naslednja stran:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
