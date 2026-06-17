@@ -116,4 +116,8 @@ Predpogoj: aplikacija teče in je odprta na [http://localhost:3001/app](http://l
 
 
 ---
+Nazaj:
 - [Domov](Home)
+
+Naslednja stran:
+- [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
