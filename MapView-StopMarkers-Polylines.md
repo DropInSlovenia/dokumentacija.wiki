@@ -54,3 +54,6 @@ Cleanup ob unmount ali spremembi `activeTrip` odstrani vse markerje in polyline 
 
 * **`mapStore`** — hrani `activeTrip` (trenutno potovanje s stopi) in `clickedLocation` (zadnja kliknjena točka na mapi v GeoJSON formatu).
 * **`uiStore`** — hrani `activeTab` levega panela; `setActiveTab('lokacija')` se proži ob kliku na mapo.
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
