@@ -807,3 +807,6 @@ setSelectedPoi: (poi) => set({ selectedPoi: poi }),
 ```
  
 > `selectedPlace` in `selectedPoi` sta trenutno ločeni polji z rahlo različnima tipoma (`name: string | null` vs `name: string`).
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
