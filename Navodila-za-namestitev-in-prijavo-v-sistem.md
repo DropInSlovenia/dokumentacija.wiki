@@ -158,7 +158,7 @@ Prejšnja stran:
 - [Ključni primeri uporabe](Ključni-primeri-uporabe)
 
 Naslednja stran:
-- [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
 
 
 
