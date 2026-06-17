@@ -13,3 +13,6 @@
 ### GooglePlacesApi.kt — searchAsString
 - Namen: Pokliče Google Places API in vrne JSON string ki ga Ktor posreduje naprej Node.js backendu.
 - Način: Pošlje POST request na Google Places searchText endpoint z iskalnim nizom. Uporablja GOOGLE_PLACES_KEY iz .env prek EnvReader. Vrne JSON string ki ga Ktor endpoint /places?query= posreduje naprej brez parsiranja. Kliče se samo na zahtevo frontenda, ne avtomatsko.
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
