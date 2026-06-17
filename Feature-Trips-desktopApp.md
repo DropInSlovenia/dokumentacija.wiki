@@ -356,3 +356,6 @@ Prioriteta prikaza: `editUser` > `editTrip` > aktivni `currentScreen`.
 En navigacijski element v sidebaru.
 - Aktivni element: svetlo modro ozadje (`BlueLight`), `SemiBold` tekst, brez ripple
 - Neaktivni element: prozorno ozadje, normalen tekst, ripple ob kliku
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
