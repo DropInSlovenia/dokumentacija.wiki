@@ -65,3 +65,6 @@ suspend fun deleteNoBody(endpoint: String): Result<Unit>
 ```
 
 ---
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
