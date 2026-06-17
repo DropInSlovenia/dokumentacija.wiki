@@ -118,3 +118,5 @@ Predpogoj: aplikacija teče in je odprta na [http://localhost:3001/app](http://l
 ---
 
 ➡️ Za tehnične podrobnosti posameznih funkcionalnosti glej stran **Dokumentacija lastnosti**.
+
+- [Domov](Home)
