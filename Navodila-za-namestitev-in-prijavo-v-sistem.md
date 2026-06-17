@@ -151,5 +151,12 @@ cd PrincipiProjekt/desktopApp
 | Stran se ne naloži | Preveri, da tečejo vse tri storitve in da je `NEXT_PUBLIC_API_URL` pravilen. |
 
 ---
-
+Nazaj:
 - [Domov](Home)
+
+Naslednja stran:
+
+
+
+
+
