@@ -1,4 +1,4 @@
-# 1. Ključni primeri uporabe
+# 2. Ključni primeri uporabe
 
 Spodaj je pet najpogostejših načinov uporabe DropInSlovenia. Vsak primer je zapisan kot navodilo (tutorial) in opisuje potek dela **od prijave do zaključene naloge**, po obrazcu:
 
