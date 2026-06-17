@@ -1,6 +1,6 @@
 # Feature: Desni panel (potovanja) + vodenje izleta v živo
 
-> Avtor: **Matija Dukarić** (oseba C)
+> Avtor: **Matija Dukarić** 
 > Story: **SCRUM-136** — *liveStore · Desni panel · TripEditor · WebSocket · LiveNavigation*
 
 Ta sklop pokriva celoten desni panel (brskanje in urejanje potovanj) ter vodenje izleta v realnem času (WebSocket, GPS, navigacija, izris poti na mapi). State izleta živi v lastnem `liveStore`, komunikacija z drugima članoma pa teče prek `uiStore` in `mapStore`.
