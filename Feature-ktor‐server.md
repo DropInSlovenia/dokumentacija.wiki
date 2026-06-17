@@ -13,3 +13,6 @@
 ### routes/kotlin.js
 - Namen: Definira javne API endpointe prek katerih frontend dostopa do podatkov iz Kotlin strežnika.
 - Način: Trije GET endpointi, vsak poveže URL z ustreznim controllerjem prek asyncHandlerja. Mountani so na /api v app.js.
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
