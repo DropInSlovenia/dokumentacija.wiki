@@ -1,4 +1,4 @@
-# 2. Navodila za namestitev in prijavo v sistem
+![alt](url)# 2. Navodila za namestitev in prijavo v sistem
 
 Ta stran novemu uporabniku omogoči, da DropInSlovenia postavi in se prvič prijavi. Aplikacijo je mogoče pognati na dva načina: **(A) z Dockerjem** (priporočeno, najhitreje) ali **(B) ročno** za razvoj. Za samo *uporabo* rešitve zadošča možnost A.
 
@@ -17,7 +17,8 @@ Ta stran novemu uporabniku omogoči, da DropInSlovenia postavi in se prvič prij
 | Brskalnik | Chrome / Firefox / Edge (zadnja različica) | enako |
 | Dostop do interneta | da (Google Places, MongoDB Atlas, OSRM, OpenStreetMap) | da |
 
-> 📷 *Sem dodaj sliko: rezultat ukaza `docker --version` in `node --version` za potrditev namestitve.*
+> <img width="472" height="101" alt="Screenshot 2026-06-17 143131" src="https://github.com/user-attachments/assets/a87f54e5-d40f-4026-af75-c1b6566b648c"/>
+
 
 ---
 
