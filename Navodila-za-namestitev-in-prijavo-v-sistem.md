@@ -152,10 +152,9 @@ cd PrincipiProjekt/desktopApp
 
 ---
 Nazaj:
-- [Domov](Home)
-
+[Domov](Home)
 Naslednja stran:
-
+[Dokumentacija lastnosti](Dokumentacija-lastnosti)
 
 
 
