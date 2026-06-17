@@ -17,7 +17,8 @@ Ta stran novemu uporabniku omogoči, da DropInSlovenia postavi in se prvič prij
 | Brskalnik | Chrome / Firefox / Edge (zadnja različica) | enako |
 | Dostop do interneta | da (Google Places, MongoDB Atlas, OSRM, OpenStreetMap) | da |
 
-> <img width="472" height="101" alt="Screenshot 2026-06-17 143131" src="https://github.com/user-attachments/assets/a87f54e5-d40f-4026-af75-c1b6566b648c"/>
+> Preveritev nameščenih orodij na lokalnem računalniku:
+<img width="472" height="101" alt="Screenshot 2026-06-17 143131" src="https://github.com/user-attachments/assets/a87f54e5-d40f-4026-af75-c1b6566b648c"/>
 
 
 ---
