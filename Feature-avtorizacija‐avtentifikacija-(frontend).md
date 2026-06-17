@@ -49,3 +49,6 @@ To pomeni, da:
 - vsi API klici uporabljajo enako Axios konfiguracijo
 - token se avtomatsko pripne
 - aplikacija konsistentno reagira na “unauthorized”
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
