@@ -123,4 +123,4 @@ Prejšnja stran:
 - [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
 
 Naslednja stran:
-- [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
