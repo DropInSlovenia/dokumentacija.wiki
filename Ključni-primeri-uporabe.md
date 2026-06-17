@@ -116,7 +116,7 @@ Predpogoj: aplikacija teče in je odprta na [http://localhost:3001/app](http://l
 
 
 ---
-Nazaj:
+Prejšnja stran:
 - [Domov](Home)
 
 Naslednja stran:
