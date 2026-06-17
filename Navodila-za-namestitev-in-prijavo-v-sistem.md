@@ -154,11 +154,9 @@ cd PrincipiProjekt/desktopApp
 Domov:
 - [Domov](Home)
 
-Prejšnja stran:
+Naslednja stran:
 - [Ključni primeri uporabe](Ključni-primeri-uporabe)
 
-Naslednja stran:
-- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
 
 
 
