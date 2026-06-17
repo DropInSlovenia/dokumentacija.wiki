@@ -151,11 +151,14 @@ cd PrincipiProjekt/desktopApp
 | Stran se ne naloži | Preveri, da tečejo vse tri storitve in da je `NEXT_PUBLIC_API_URL` pravilen. |
 
 ---
-Nazaj:
+Domov:
 - [Domov](Home)
 
+Prejšnja stran:
+- [Ključni primeri uporabe](Ključni-primeri-uporabe)
+
 Naslednja stran:
-- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
+- [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
 
 
 
