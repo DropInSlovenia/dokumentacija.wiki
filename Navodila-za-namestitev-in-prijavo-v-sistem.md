@@ -1,4 +1,4 @@
-
+# 2.Navodila za namestitev in prijavo v sistem
 
 Ta stran novemu uporabniku omogoči, da DropInSlovenia postavi in se prvič prijavi. Aplikacijo je mogoče pognati na dva načina: **(A) z Dockerjem** (priporočeno, najhitreje) ali **(B) ročno** za razvoj. Za samo *uporabo* rešitve zadošča možnost A.
 
