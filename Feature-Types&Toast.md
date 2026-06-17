@@ -83,3 +83,6 @@ Primer uporabe:
 - success: “User created”
 - error: “Invalid credentials”
 - info: “Loading…”
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
