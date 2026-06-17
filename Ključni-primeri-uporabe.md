@@ -114,9 +114,6 @@ Predpogoj: aplikacija teče in je odprta na [http://localhost:3001/app](http://l
 **Rezultat:** Uporabnik je voden po načrtovani poti v realnem času in sproti vidi razdaljo/ETA — naloga (izlet) je zaključena.
 
 
-<img width="1200" height="575" alt="12" src="https://github.com/user-attachments/assets/2e3c25b8-4007-4af3-b818-975f65e8803e" />
-
-
 
 ---
 
