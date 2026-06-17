@@ -136,3 +136,6 @@ backend: location_update (OSRM)  → LiveNavigation (razdalja/ETA/navodilo) + Li
 ## Koordinatni sistem
 
 Vse koordinate v store-ih so **`[lon, lat]`** (GeoJSON). Za WS `location_update` pošlji `[lon, lat]` (longitude prvi); za Leaflet (`setView`, `polyline`) obrni v `[lat, lon]`.
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
