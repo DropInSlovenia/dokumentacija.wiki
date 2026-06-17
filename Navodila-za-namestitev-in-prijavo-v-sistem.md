@@ -152,4 +152,4 @@ cd PrincipiProjekt/desktopApp
 
 ---
 
-➡️ Nadaljuj na stran **[Ključni primeri uporabe](Kljucni-primeri-uporabe)**.
+- [Domov](Home)
