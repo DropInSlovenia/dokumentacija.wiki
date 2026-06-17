@@ -125,7 +125,8 @@ cd PrincipiProjekt/desktopApp
 ./gradlew :composeApp:run
 ```
 
-> 📷 *Sem dodaj sliko: glavno okno administracijske aplikacije (seznam uporabnikov / potovanj).*
+> <img width="967" height="727" alt="Screenshot 2026-06-17 144014" src="https://github.com/user-attachments/assets/b6fa3899-4780-42cb-819d-a8831d3f44b5"/>
+
 
 ---
 
