@@ -24,3 +24,6 @@ Potek delovanja:
 * NO_TOKEN - header manjka ali ni v pravilni obliki -> frontend preusmeri na login
 * TOKEN_EXPIRED - token je potekel -> frontend pokliče /api/auth/refresh za nov token
 * TOKEN_INVALID - token je ponarejen ali poškodovan -> frontend preusmeri na login
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
