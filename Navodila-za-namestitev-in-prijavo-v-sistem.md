@@ -90,8 +90,6 @@ Ko se v terminalu izpiše `Server listening on port 3000`, je sistem pripravljen
 
 ➡️ **Odpri brskalnik na [http://localhost:3001](http://localhost:3001)** — koren te samodejno preusmeri na zemljevid **`/app`** ([http://localhost:3001/app](http://localhost:3001/app)).
 
-> 🎥 *Sem dodaj kratek video: `docker compose up` do uspešnega zagona in odprtja strani.*
-
 ---
 
 ## 2.5 Možnost B — ročni zagon (za razvoj)
