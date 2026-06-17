@@ -135,7 +135,10 @@ cd PrincipiProjekt/desktopApp
 3. Sistem te samodejno prijavi (izda *access* in *refresh* token, JWT) in te vrne na zemljevid.
 4. Ob naslednjem obisku se prijaviš prek avatarja → **Log in** z e-pošto in geslom.
 
-> 📷 *Sem dodaj sliki: obrazec za registracijo in obrazec za prijavo.*
+> 
+<img width="762" height="575" alt="Screenshot 2026-06-17 144225" src="https://github.com/user-attachments/assets/37f39007-cb7a-4c0c-a940-0c8bb59fa335" />
+<img width="737" height="617" alt="Screenshot 2026-06-17 144246" src="https://github.com/user-attachments/assets/6037bd4c-27e7-4b14-a94b-72be228bdf60" />
+
 
 **Brez prijave** so na voljo zemljevid, pregled krajev, hoteli/restavracije, dogodki in predlogi. **Prijava** dodatno omogoča: shranjevanje potovanj v profil, načrtovanje potovanj in vodenje v živo.
 
