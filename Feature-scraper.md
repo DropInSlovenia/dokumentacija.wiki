@@ -143,4 +143,5 @@ Objekt se serializira v JSON format z knjižnico `kotlinx.serialization`.
  
 Funkcija sprejme `citySlug` kot parameter (npr. `"Ljubljana"`, `"Koper"`, `"Oplotnica"`) in se kliče za pridobitev opisov mest, ki se prikažejo v aplikaciji ob podrobnostih destinacije. Ker gre za statičen REST API klic brez JavaScripta, ne potrebuje Seleniuma.
 
-
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
