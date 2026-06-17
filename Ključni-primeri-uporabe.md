@@ -100,13 +100,21 @@ Predpogoj: aplikacija teče in je odprta na [http://localhost:3001/app](http://l
 **Koraki izvedbe:**
 1. Prijavi se in v desnem panelu (zavihek **Moja** ali **Javna**) izberi shranjeno potovanje.
 2. Klikni **»🚀 Začni izlet«** — brskalnik vpraša za dovoljenje za dostop do **lokacije (GPS)**; potrdi. Vzpostavi se **WebSocket** povezava (`/live`).
+
+<img width="590" height="494" alt="image" src="https://github.com/user-attachments/assets/e93dac08-1285-4718-b6f7-bdaf49a496e6" />
+
+
 3. Spodaj se pojavi navigacijski panel: stanje **GPS signala**, **naslednji stop** z **razdaljo in predvidenim časom prihoda (ETA)** ter **navodilom za pot** — vse se sproti osvežuje.
 4. Ko prispeš na postajo, jo označiš z **»✓ Obiskano«**; sistem nato računa pot do naslednje. *(Ob daljših etapah strežnik dodatno pripravi predloge bližnjih postankov.)*
 5. Izlet zaključiš z **»✕ Končaj«**.
 
+<img width="1535" height="786" alt="10" src="https://github.com/user-attachments/assets/41b27c47-6d41-4a62-9ca6-e41e69fa569f" />
+
+
 **Rezultat:** Uporabnik je voden po načrtovani poti v realnem času in sproti vidi razdaljo/ETA — naloga (izlet) je zaključena.
 
-> 🎥 *Sem dodaj video: aktivno vodenje z osvežujočo razdaljo/ETA in navodilom za pot.*
+
+
 
 ---
 
