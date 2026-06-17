@@ -7,8 +7,8 @@
 ## Navigacija
 
 - [Domov](Home)
-- [Ključni primeri uporabe](Ključni-primeri-uporabe)
 - [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
+- [Ključni primeri uporabe](Ključni-primeri-uporabe)
 - [Dokumentacija lastnosti](Dokumentacija-lastnosti)
 
 ## 1. Projektne specifikacije
