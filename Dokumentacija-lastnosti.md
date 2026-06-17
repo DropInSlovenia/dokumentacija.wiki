@@ -27,3 +27,10 @@ WebApp:
 - [MapView+StopMarkers+Polylines](MapView+StopMarkers+Polylines)
 - [Feature left‐panel](Feature-left‐panel)
 - [Feature right panel](Feature-right-panel)
+
+
+Domov:
+- [Domov](Home)
+
+Prejšnja stran:
+- [Navodila za namestitev in prijavo v sistem](Navodila-za-namestitev-in-prijavo-v-sistem)
