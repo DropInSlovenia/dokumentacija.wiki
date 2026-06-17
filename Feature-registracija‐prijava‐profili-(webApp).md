@@ -135,3 +135,6 @@ Trip select flow
 ### app/user/[userID]/page.tsx
 - Namen: Skrije email naslov na javnem profilu (UI/UX + privatnost).
 - Način: Odstrani prikaz `profileUser.email` iz UI (ohrani ostale podatke profila).
+
+Nazaj:
+- [Dokumentacija lastnosti](Dokumentacija-lastnosti)
